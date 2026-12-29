@@ -1,0 +1,2934 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPOOR — Organized Chaos · Rebel Graffiti Zine</title>
+    <meta
+      name="description"
+      content="SPOOR is a Jakarta-based five-piece alternative rock band formed in 2026. Soundtrack to your own beautiful mess."
+    />
+    <!-- include base.css -->
+    <!-- include three.min.js -->
+
+    <!-- include site.css -->
+    <!-- include live.css -->
+  </head>
+  <body
+    class="antialiased selection:bg-butterscotch/40 selection:text-paperLight"
+  >
+    <!-- Fixed Rebel Neo-Expressionist Graffiti Canvas Background -->
+    <div class="graffiti-bg-layer" aria-hidden="true">
+      <img src="media/2d9e889226f38d.jpg" alt="" />
+    </div>
+    <div class="graffiti-scrim" aria-hidden="true"></div>
+    <canvas id="spoor3dLayer" aria-hidden="true"></canvas>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Sticky Single-Line Navigation -->
+    <header
+      class="sticky top-0 z-40 border-b border-paperLight/15 bg-[#12151A]/85 backdrop-blur-md"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8"
+      >
+        <a
+          href="#/"
+          data-route="home"
+          class="flex items-center gap-2.5 group shrink-0"
+          aria-label="Kembali ke halaman utama"
+        >
+          <span
+            class="inline-block h-2.5 w-2.5 rounded-full bg-signalRed group-hover:bg-butterscotch transition-colors"
+          ></span>
+          <span
+            class="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-paperLight/90 group-hover:text-butterscotch transition-colors"
+            >JKT · 2026</span
+          >
+        </a>
+
+        <nav
+          class="hidden lg:flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.13em] text-paperLight/80"
+        >
+          <a
+            href="#/"
+            data-route="home"
+            class="nav-route-link text-butterscotch font-semibold hover:text-butterscotch transition-colors"
+            >Home</a
+          >
+          <a
+            href="#rilisan"
+            data-home-anchor="rilisan"
+            class="hover:text-butterscotch transition-colors"
+            >Rilisan</a
+          >
+          <a
+            href="#soundcheck"
+            data-home-anchor="soundcheck"
+            class="hover:text-butterscotch transition-colors"
+            >Stage</a
+          >
+          <a
+            href="#personel"
+            data-home-anchor="personel"
+            class="hover:text-butterscotch transition-colors"
+            >Personel</a
+          >
+          <a
+            href="#/merch"
+            data-route="merch"
+            class="nav-route-link hover:text-butterscotch transition-colors"
+            >Merch</a
+          >
+          <a
+            href="#/galeri"
+            data-route="galeri"
+            class="nav-route-link hover:text-butterscotch transition-colors"
+            >Galeri</a
+          >
+          <a
+            href="#booking"
+            data-home-anchor="booking"
+            class="hover:text-butterscotch transition-colors"
+            >Booking</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <!-- Pre-Order Bag Button -->
+          <button
+            id="openBagBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full border border-paperLight/25 bg-slateDeep/90 px-3 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch transition-colors"
+          >
+            <span>Tas</span>
+            <span
+              id="bagCountBadge"
+              class="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-butterscotch px-1 font-bold text-slateInk text-[10px]"
+              >0</span
+            >
+          </button>
+
+          <!-- Physical Chaos Mode Toggle -->
+          <button
+            id="chaosModeBtn"
+            type="button"
+            aria-pressed="false"
+            title="Aktifkan Chaos Mode (tombol C)"
+            class="hidden sm:inline-flex items-center gap-2 rounded-full border border-paperLight/25 bg-slateDeep/90 px-3 py-1.5 font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-paperLight hover:border-signalRed transition-all"
+          >
+            <span
+              id="chaosDot"
+              class="h-2 w-2 rounded-full bg-butterscotch transition-colors"
+            ></span>
+            <span id="chaosLabel">Chaos: OFF</span>
+          </button>
+
+          <a
+            href="#rilisan"
+            id="navPlayBtn"
+            class="inline-flex items-center gap-1.5 rounded-full bg-signalRed px-3.5 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-paperLight hover:bg-signalRedDark transition-colors"
+          >
+            <svg
+              class="h-3.5 w-3.5 fill-current"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            <span>Musik</span>
+          </a>
+
+          <button
+            id="mobileMenuToggle"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-paperLight/25 text-paperLight hover:bg-paperLight/10 transition-colors"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M4 7h16M4 12h16M4 17h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden lg:hidden border-t border-paperLight/15 bg-[#15191F] px-5 py-4"
+      >
+        <div
+          class="flex flex-col gap-3 font-mono text-xs uppercase tracking-[0.14em] text-paperLight/90"
+        >
+          <a
+            href="#/"
+            data-route="home"
+            class="mobile-nav-link py-1 text-butterscotch font-semibold"
+            >Home — Halaman Utama</a
+          >
+          <a
+            href="#rilisan"
+            data-home-anchor="rilisan"
+            class="mobile-nav-link py-1 hover:text-butterscotch"
+            >01 / Rilisan — Smoking Kills</a
+          >
+          <a
+            href="#soundcheck"
+            data-home-anchor="soundcheck"
+            class="mobile-nav-link py-1 hover:text-butterscotch"
+            >02 / Live Rhythm Stage</a
+          >
+          <a
+            href="#personel"
+            data-home-anchor="personel"
+            class="mobile-nav-link py-1 hover:text-butterscotch"
+            >03 / Personel (Contact Sheet)</a
+          >
+          <a
+            href="#/merch"
+            data-route="merch"
+            class="mobile-nav-link py-1 text-butterscotch hover:underline"
+            >→ Halaman Merch Store (Drop 01)</a
+          >
+          <a
+            href="#/galeri"
+            data-route="galeri"
+            class="mobile-nav-link py-1 text-butterscotch hover:underline"
+            >→ Halaman Galeri &amp; Arsip Visual</a
+          >
+          <a
+            href="#komunitas"
+            data-home-anchor="komunitas"
+            class="mobile-nav-link py-1 hover:text-butterscotch"
+            >04 / Become a Spoorter &amp; Komentar</a
+          >
+          <a
+            href="#booking"
+            data-home-anchor="booking"
+            class="mobile-nav-link py-1 hover:text-butterscotch"
+            >05 / Booking &amp; EPK</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <div id="page-home" class="page-view">
+        <!-- HERO SECTION + INTERACTIVE STICKER BOARD OVER REBEL GRAFFITI CANVAS -->
+        <section
+          id="cover"
+          class="relative mx-auto max-w-6xl px-5 pt-9 pb-14 sm:px-8 sm:pt-14 sm:pb-20"
+        >
+          <!-- Zine index line -->
+          <div
+            class="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-paperLight/20 pb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-paperLight/75"
+          >
+            <span>01 / Organized Chaos · Alt Rock Jakarta</span>
+            <span class="font-mono">SPOOR / 2026 </span>
+          </div>
+
+          <div
+            id="spread"
+            class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center"
+          >
+            <!-- Editorial Left Copy -->
+            <div class="lg:col-span-6 relative z-10">
+              <div
+                class="inline-flex items-center gap-2 rounded-full border border-butterscotch/50 bg-[#14181E]/85 px-3.5 py-1 font-mono text-[11px] text-butterscotch mb-5 -rotate-1 backdrop-blur-sm"
+              >
+                <span class="text-signalRed font-semibold">●</span>
+                <span>Alternative Rock · Jakarta</span>
+              </div>
+
+              <h1 class="sr-only">SPOOR</h1>
+              <div class="mt-1 mb-2 max-w-[340px] sm:max-w-[420px]">
+                <img
+                  id="heroMainLogo"
+                  src="media/9e335c501b0ea8.png"
+                  alt="Logo resmi Band SPOOR"
+                  class="w-full h-auto max-w-full drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:-rotate-1 select-none"
+                />
+              </div>
+
+              <p
+                class="mt-6 max-w-lg text-lg sm:text-xl leading-relaxed text-paperLight font-medium drop-shadow-sm"
+              >
+                Soundtrack to your own <em>beautiful mess.</em>
+              </p>
+              <p
+                class="mt-4 max-w-lg text-sm sm:text-base leading-relaxed text-paperLight/80"
+              >
+                Lima orang dari Jakarta. Satu single debut:
+                <strong>Smoking Kills</strong>.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <button
+                  id="heroListenBtn"
+                  type="button"
+                  class="inline-flex items-center gap-2.5 rounded-full bg-signalRed px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-paperLight shadow-lg hover:bg-signalRedDark transition-all active:scale-[0.98]"
+                >
+                  <svg
+                    class="h-4 w-4 fill-current"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  Dengarkan Smoking Kills
+                </button>
+                <a
+                  href="#/merch"
+                  data-route="merch"
+                  class="inline-flex items-center gap-2 rounded-full bg-butterscotch px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-slateInk hover:bg-butterscotch/90 transition-colors shadow-lg"
+                >
+                  <span>Merch ↗</span>
+                </a>
+                <a
+                  href="https://instagram.com/spoor.wav"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-paperLight/30 bg-[#14181E]/80 px-4 py-3.5 font-mono text-xs uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch transition-colors backdrop-blur-sm"
+                >
+                  <span>@spoor.wav</span>
+                  <svg
+                    class="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M7 17L17 7M7 7h10v10"
+                    />
+                  </svg>
+                </a>
+              </div>
+
+              <a
+                class="stageLink"
+                href="#soundcheck"
+                data-home-anchor="soundcheck"
+                ><span>02 / LIVE STAGE</span> Coba rhythm game →</a
+              >
+            </div>
+
+            <!-- Candid Full-Band Fisheye Frame + Interactive Draggable Stickers -->
+            <div class="lg:col-span-6">
+              <div
+                id="stickerBoard"
+                class="chaos-tilt-wild relative rounded-sm border border-paperLight/25 bg-paperLight text-slateInk p-2.5 shadow-[0_28px_50px_-16px_rgba(0,0,0,0.8)] lg:rotate-1 transition-transform"
+              >
+                <!-- Tape strip -->
+                <div
+                  class="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 bg-butterscotch/85 border border-slateInk/20 shadow-sm"
+                  aria-hidden="true"
+                ></div>
+
+                <div
+                  class="relative overflow-hidden rounded-[2px] bg-slateInk aspect-[4/5] max-h-[540px] w-full"
+                >
+                  <img
+                    src="media/4b10432613cdb6.jpg"
+                    alt="Foto grup resmi kelima personel Band SPOOR dengan lensa fisheye di area parkir beton"
+                    class="h-full w-full object-cover object-center max-w-full pointer-events-none select-none"
+                  />
+                  <!-- Live Sticker Layer inside board -->
+                  <div
+                    id="stickerLayer"
+                    class="absolute inset-0 overflow-hidden"
+                  ></div>
+                </div>
+
+                <div
+                  class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1"
+                >
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateDeep"
+                  >
+                    FIG. 01 / GESER STIKER
+                  </span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      id="addStickerBtn"
+                      type="button"
+                      class="rounded-full bg-signalRed px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-paperLight hover:bg-signalRedDark transition-colors"
+                    >
+                      + Tempel Stiker
+                    </button>
+                    <button
+                      id="clearStickersBtn"
+                      type="button"
+                      class="rounded-full border border-slateInk/30 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-slateDeep hover:text-signalRed transition-colors"
+                    >
+                      Reset
+                    </button>
+                    <button type="button" id="poster">Unduh Poster ↓</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div id="ribbon">
+          <a href="#/galeri" data-route="galeri" aria-label="Buka galeri konser"
+            ><span class="ticker-track" aria-hidden="true"></span></a
+          ><button id="pauseRibbon" aria-label="Jeda teks berjalan">Ⅱ</button>
+        </div>
+
+        <!-- 01 / LATEST RELEASE: SMOKING KILLS (Dark Smoked Slate + 3D Spinning Vinyl) -->
+        <section
+          id="rilisan"
+          class="bg-[#13171D]/92 backdrop-blur-md text-paperLight py-16 sm:py-24 scroll-mt-16 overflow-x-clip border-b border-paperLight/10"
+        >
+          <div class="mx-auto max-w-6xl px-5 sm:px-8">
+            <div
+              class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between border-b border-paperLight/15 pb-6"
+            >
+              <div>
+                <p
+                  class="font-mono text-[11px] uppercase tracking-[0.18em] text-butterscotch mb-2"
+                >
+                  01 / RILISAN TERBARU
+                </p>
+                <h2
+                  class="font-display text-4xl sm:text-5xl font-bold tracking-tight"
+                >
+                  Smoking Kills
+                  <span
+                    class="ml-2 inline-flex align-middle rounded border border-paperLight/40 px-1.5 py-0.5 font-mono text-[11px] font-semibold tracking-wider text-paperLight/90"
+                    >E</span
+                  >
+                </h2>
+              </div>
+              <p class="font-mono text-xs text-paperLight/70">
+                Single · 30 Juni 2026 · 03:15 · ℗ Netrilis Music
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+              <!-- 3D Tilt Sleeve + Sliding Spinning Vinyl Record -->
+              <div class="lg:col-span-5">
+                <div
+                  id="vinylStage"
+                  class="vinyl-stage relative mx-auto max-w-sm lg:max-w-none pr-10 sm:pr-14"
+                >
+                  <!-- Spinning Vinyl Disc behind sleeve -->
+                  <div
+                    class="vinyl-disc absolute top-3 bottom-3 right-3 sm:right-4 aspect-square rounded-full flex items-center justify-center pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    <div
+                      class="vinyl-inner-spin relative h-full w-full rounded-full flex items-center justify-center"
+                    >
+                      <div
+                        class="absolute inset-0 rounded-full"
+                        style="
+                          background: conic-gradient(
+                            from 40deg,
+                            transparent 0deg,
+                            rgba(255, 255, 255, 0.09) 35deg,
+                            transparent 70deg,
+                            transparent 180deg,
+                            rgba(255, 255, 255, 0.07) 215deg,
+                            transparent 255deg
+                          );
+                        "
+                      ></div>
+                      <div
+                        class="relative h-[36%] w-[36%] rounded-full bg-signalRed border-2 border-paperLight/25 flex flex-col items-center justify-center text-center p-1 shadow-inner"
+                      >
+                        <span
+                          class="font-display text-[10px] font-bold tracking-widest text-paperLight"
+                          >SPOOR</span
+                        >
+                        <span
+                          class="font-mono text-[7px] uppercase tracking-wider text-paperLight/85"
+                          >SIDE A · 03:15</span
+                        >
+                        <div
+                          class="mt-1 h-2.5 w-2.5 rounded-full bg-slateInk border border-paperLight/40"
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Cardboard Sleeve Front -->
+                  <div
+                    id="vinylSleeve"
+                    class="vinyl-sleeve-card relative z-10 rounded-sm border border-paperLight/20 bg-slateDeep p-3 shadow-2xl"
+                  >
+                    <div
+                      class="aspect-square overflow-hidden rounded-[2px] bg-black/40 relative"
+                    >
+                      <img
+                        src="media/489d7f55f2cd2a.jpg"
+                        alt="Ilustrasi pesisir mendung bernuansa biru gelap, hijau lumut, dan rambu merah-putih terinspirasi sampul Smoking Kills"
+                        class="h-full w-full object-cover max-w-full"
+                      />
+                      <div
+                        class="absolute top-3 left-3 rounded bg-slateInk/75 px-2 py-0.5 font-mono text-[10px] tracking-[0.16em] text-paperLight backdrop-blur-sm"
+                      >
+                        SMOKING KILLS
+                      </div>
+                    </div>
+                    <div
+                      class="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-paperLight/70"
+                    >
+                      <span>33⅓ RPM · SIDE A</span>
+                      <button
+                        id="toggleVinylBtn"
+                        type="button"
+                        class="rounded-full border border-butterscotch/60 px-2.5 py-1 text-[10px] font-semibold text-butterscotch hover:bg-butterscotch hover:text-slateInk transition-colors"
+                      >
+                        ▶ Putar Vinyl
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Release Tabs + Spotify Embed -->
+              <div class="lg:col-span-7 flex flex-col gap-6">
+                <div
+                  class="inline-flex w-full sm:w-auto flex-wrap gap-2 rounded-full border border-paperLight/15 bg-slateDeep/80 p-1.5"
+                  role="tablist"
+                  aria-label="Detail rilisan Smoking Kills"
+                >
+                  <button
+                    type="button"
+                    data-release-tab="player"
+                    class="release-tab active-tab rounded-full bg-paperLight px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slateInk transition-colors"
+                  >
+                    Spotify Player
+                  </button>
+                  <button
+                    type="button"
+                    data-release-tab="notes"
+                    class="release-tab rounded-full px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-paperLight/75 hover:text-paperLight transition-colors"
+                  >
+                    Catatan Rilis
+                  </button>
+                  <button
+                    type="button"
+                    data-release-tab="stats"
+                    class="release-tab rounded-full px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-paperLight/75 hover:text-paperLight transition-colors"
+                  >
+                    Metadata
+                  </button>
+                </div>
+
+                <div
+                  id="tab-player"
+                  class="release-panel rounded-md border border-paperLight/15 bg-slateDeep p-4 sm:p-5"
+                >
+                  <div
+                    class="mb-3 flex flex-wrap items-center justify-between gap-2"
+                  >
+                    <p
+                      class="font-mono text-[11px] uppercase tracking-[0.14em] text-paperLight/75"
+                    >
+                      OFFICIAL SPOTIFY EMBED
+                    </p>
+                    <a
+                      href="https://open.spotify.com/album/37Y3qG25896rWczKABldFa"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-[11px] text-butterscotch hover:underline"
+                    >
+                      Buka di aplikasi Spotify ↗
+                    </a>
+                  </div>
+                  <div id="spotifySlot"><div id="spotifyMount"></div></div>
+                  <p class="mt-3" role="status" id="recordStatus">
+                    Menghubungkan ke Spotify…
+                  </p>
+                </div>
+
+                <div
+                  id="tab-notes"
+                  class="release-panel hidden rounded-md border border-paperLight/15 bg-slateDeep p-5 sm:p-6"
+                >
+                  <p
+                    class="font-mono text-[11px] uppercase tracking-[0.16em] text-butterscotch mb-3"
+                  >
+                    EDITORIAL NOTE
+                  </p>
+                  <blockquote
+                    class="text-lg sm:text-xl font-medium leading-relaxed text-paperLight"
+                  >
+                    “Forget the brooding poses and the ‘too cool to care’
+                    aesthetic. We play Alternative Rock, but only because we
+                    need a label to put on the posters.”
+                  </blockquote>
+                  <p class="mt-4 text-sm leading-relaxed text-paperLight/75">
+                    <em>Smoking Kills</em> menjadi single debut SPOOR yang
+                    dirilis pada 30 Juni 2026 melalui Netrilis Music. Nuansa
+                    visual sampulnya memadukan lanskap pesisir mendung berwarna
+                    biru-kelabu badai dengan aksen merah-putih tegas — kontras
+                    yang pas dengan karakter lagu dan sikap band yang menolak
+                    terlalu serius.
+                  </p>
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    <span
+                      class="rounded-full border border-paperLight/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-paperLight/80"
+                      >Single #01</span
+                    >
+                    <span
+                      class="rounded-full border border-signalRed/60 bg-signalRed/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-paperLight"
+                      >Explicit (E)</span
+                    >
+                    <span
+                      class="rounded-full border border-paperLight/20 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-paperLight/80"
+                      >Durasi 03:15</span
+                    >
+                  </div>
+                </div>
+
+                <div
+                  id="tab-stats"
+                  class="release-panel hidden rounded-md border border-paperLight/15 bg-slateDeep p-5 sm:p-6"
+                >
+                  <div
+                    class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-sm"
+                  >
+                    <div
+                      class="border-b border-paperLight/10 pb-2.5 flex justify-between gap-4"
+                    >
+                      <span
+                        class="font-mono text-[11px] uppercase text-paperLight/55"
+                        >Judul</span
+                      >
+                      <span class="font-medium text-paperLight text-right"
+                        >Smoking Kills</span
+                      >
+                    </div>
+                    <div
+                      class="border-b border-paperLight/10 pb-2.5 flex justify-between gap-4"
+                    >
+                      <span
+                        class="font-mono text-[11px] uppercase text-paperLight/55"
+                        >Tipe</span
+                      >
+                      <span class="font-medium text-paperLight text-right"
+                        >Single (1 Track)</span
+                      >
+                    </div>
+                    <div
+                      class="border-b border-paperLight/10 pb-2.5 flex justify-between gap-4"
+                    >
+                      <span
+                        class="font-mono text-[11px] uppercase text-paperLight/55"
+                        >Tanggal Rilis</span
+                      >
+                      <span class="font-medium text-paperLight text-right"
+                        >30 Juni 2026</span
+                      >
+                    </div>
+                    <div
+                      class="border-b border-paperLight/10 pb-2.5 flex justify-between gap-4"
+                    >
+                      <span
+                        class="font-mono text-[11px] uppercase text-paperLight/55"
+                        >Durasi</span
+                      >
+                      <span class="font-mono text-paperLight text-right"
+                        >3:15</span
+                      >
+                    </div>
+                    <div
+                      class="border-b border-paperLight/10 pb-2.5 flex justify-between gap-4"
+                    >
+                      <span
+                        class="font-mono text-[11px] uppercase text-paperLight/55"
+                        >Pemutaran</span
+                      >
+                      <span class="font-mono text-butterscotch text-right"
+                        >3.952 plays</span
+                      >
+                    </div>
+                    <div
+                      class="border-b border-paperLight/10 pb-2.5 flex justify-between gap-4"
+                    >
+                      <span
+                        class="font-mono text-[11px] uppercase text-paperLight/55"
+                        >Label / ©</span
+                      >
+                      <span class="font-medium text-paperLight text-right"
+                        >Spoor / Netrilis Music</span
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href="https://open.spotify.com/artist/1N3I8swNljC6MYZBbGiAvt?si=ygTFFyjfQzC9D2XjznyFQA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 rounded-full bg-butterscotch px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-slateInk hover:bg-butterscotch/90 transition-colors"
+                  >
+                    Ikuti di Spotify
+                  </a>
+                  <button
+                    id="copySpotifyLinkBtn"
+                    type="button"
+                    class="inline-flex items-center gap-2 rounded-full border border-paperLight/25 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-paperLight hover:bg-paperLight/10 transition-colors"
+                  >
+                    Salin Tautan Lagu
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 / INTERACTIVE SOUNDCHECK & RHYTHM STAGE -->
+        <section
+          id="soundcheck"
+          class="border-b border-paperLight/10 bg-[#101318]/92 backdrop-blur-md text-paperLight py-16 sm:py-20 scroll-mt-16"
+        >
+          <div class="mx-auto max-w-6xl px-5 sm:px-8">
+            <div
+              class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
+            >
+              <div>
+                <p
+                  class="font-mono text-[11px] uppercase tracking-[0.18em] text-signalRed mb-2"
+                >
+                  02 / LIVE RHYTHM STAGE &amp; SOUNDCHECK
+                </p>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold">
+                  Crawling Back Home
+                </h2>
+                <p class="mt-2 max-w-2xl text-sm text-paperLight/75">
+                  Mainkan lima jalur instrumen, coba pedal efek, atau masuk
+                  dengan rekaman sendiri.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="stageToggle"
+                aria-expanded="false"
+                aria-controls="studio"
+              >
+                Buka panggung ＋
+              </button>
+            </div>
+            <div id="studio" hidden>
+              <div class="mb-6 flex flex-wrap items-center gap-2.5">
+                <button
+                  id="jamToggleBtn"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-full bg-signalRed px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-paperLight hover:bg-signalRedDark transition-colors"
+                >
+                  <span id="jamIcon">▶</span>
+                  <span id="jamLabel">Mulai Jam Loop</span>
+                </button>
+                <button
+                  id="muteAudioBtn"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-full border border-paperLight/25 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight/85 hover:bg-paperLight/10 transition-colors"
+                >
+                  <span id="muteLabel">Audio: ON</span>
+                </button>
+              </div>
+
+              <!-- CRAWLING BACK HOME — 60FPS RHYTHM GAME STAGE -->
+              <div
+                class="mb-8 rounded-md border border-butterscotch/35 bg-[#0C0F14] p-4 sm:p-5 shadow-2xl"
+              >
+                <!-- Stage Controls Bar -->
+                <div
+                  class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-paperLight/15 pb-4"
+                >
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <button
+                      id="rgPlayBtn"
+                      type="button"
+                      class="inline-flex items-center gap-2 rounded-full bg-butterscotch px-5 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] text-slateInk hover:bg-butterscotch/90 transition-colors"
+                    >
+                      <span id="rgPlayIcon">▶</span>
+                      <span id="rgPlayLabel">Full Play</span>
+                    </button>
+                    <button
+                      id="rgRestartBtn"
+                      type="button"
+                      class="rounded-full border border-paperLight/25 px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight/80 hover:border-butterscotch transition-colors"
+                    >
+                      ↺ Ulang
+                    </button>
+                    <label
+                      for="rgAudioFileInput"
+                      class="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-signalRed/70 bg-signalRed/15 px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.11em] text-paperLight hover:bg-signalRed/30 transition-colors"
+                    >
+                      <span>🎵 Muat WAV / MP3 Asli</span>
+                      <input
+                        id="rgAudioFileInput"
+                        type="file"
+                        accept="audio/*"
+                        class="hidden"
+                      />
+                    </label>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button
+                      id="rgAutoBtn"
+                      type="button"
+                      aria-pressed="true"
+                      class="rounded-full bg-moss px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-paperLight transition-colors"
+                    >
+                      Auto-Play: ON
+                    </button>
+                    <button
+                      id="rgPolishBtn"
+                      type="button"
+                      aria-pressed="true"
+                      class="rounded-full border border-butterscotch/50 bg-butterscotch/15 px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-butterscotch transition-colors"
+                    >
+                      Smooth Polish: ON
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Multi-Stem Loader & Guitar Hero Drop Deck -->
+                <div
+                  class="mb-4 rounded border border-paperLight/15 bg-[#11161E] p-3.5"
+                >
+                  <div
+                    class="mb-3 flex flex-wrap items-center justify-between gap-2"
+                  >
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span
+                        class="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-butterscotch"
+                        >MULTI-STEM DECK</span
+                      >
+                      <span
+                        id="stemCountBadge"
+                        class="rounded bg-paperLight/10 px-2 py-0.5 font-mono text-[10px] text-paperLight/75"
+                        >0/4 Stem Dimuat</span
+                      >
+                      <span
+                        class="hidden sm:inline font-mono text-[10px] text-paperLight/45"
+                        >· Miss di Manual = Volume stem drop ala Guitar
+                        Hero</span
+                      >
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <label
+                        for="rgMultiStemBatchInput"
+                        class="cursor-pointer inline-flex items-center gap-1.5 rounded-full border border-butterscotch/60 bg-butterscotch/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-butterscotch hover:bg-butterscotch/25 transition-colors"
+                      >
+                        <span>📂 Muat 4 Stem Sekaligus</span>
+                        <input
+                          id="rgMultiStemBatchInput"
+                          type="file"
+                          accept="audio/*"
+                          multiple
+                          class="hidden"
+                        />
+                      </label>
+                      <button
+                        id="rgMissDropBtn"
+                        type="button"
+                        aria-pressed="true"
+                        class="rounded-full border border-signalRed/60 bg-signalRed/20 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-paperLight hover:bg-signalRed/35 transition-colors"
+                      >
+                        Miss Drop: ON
+                      </button>
+                      <button
+                        id="rgClearStemsBtn"
+                        type="button"
+                        class="hidden rounded-full border border-paperLight/25 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-paperLight/70 hover:text-paperLight transition-colors"
+                      >
+                        Reset Stem
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    id="stemRackGrid"
+                    class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4"
+                  >
+                    <!-- Vocals -->
+                    <div
+                      data-stem-card="vocals"
+                      class="rounded border border-paperLight/15 bg-[#0B0E14] p-2.5 transition-colors"
+                    >
+                      <div
+                        class="flex items-center justify-between gap-2 mb-1.5"
+                      >
+                        <div class="min-w-0">
+                          <span
+                            class="block font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-butterscotch"
+                            >VOCALS</span
+                          >
+                          <span
+                            class="block font-mono text-[9px] text-paperLight/50 truncate"
+                            >Erlangga · Lane [2]</span
+                          >
+                        </div>
+                        <label
+                          class="cursor-pointer shrink-0 rounded border border-paperLight/20 bg-paperLight/5 px-2 py-0.5 font-mono text-[9px] uppercase text-paperLight/85 hover:border-butterscotch transition-colors"
+                        >
+                          <span data-stem-upload-label="vocals">+ File</span>
+                          <input
+                            type="file"
+                            accept="audio/*"
+                            data-stem-input="vocals"
+                            class="hidden"
+                          />
+                        </label>
+                      </div>
+                      <div class="mb-2 flex items-center justify-between gap-2">
+                        <span
+                          data-stem-file="vocals"
+                          class="font-mono text-[9px] text-paperLight/45 truncate"
+                          >Belum dimuat (Synth)</span
+                        >
+                        <span
+                          data-stem-state="vocals"
+                          class="shrink-0 font-mono text-[9px] font-bold text-paperLight/60"
+                          >100%</span
+                        >
+                      </div>
+                      <div
+                        class="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-paperLight/10"
+                      >
+                        <div
+                          data-stem-bar="vocals"
+                          class="h-full w-full rounded-full bg-butterscotch transition-all duration-100"
+                        ></div>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          data-stem-mute="vocals"
+                          class="rounded border border-paperLight/20 px-2 py-0.5 font-mono text-[9px] font-bold text-paperLight/75 hover:border-signalRed transition-colors"
+                        >
+                          M
+                        </button>
+                        <button
+                          type="button"
+                          data-stem-solo="vocals"
+                          class="rounded border border-paperLight/20 px-2 py-0.5 font-mono text-[9px] font-bold text-paperLight/75 hover:border-butterscotch transition-colors"
+                        >
+                          S
+                        </button>
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          value="100"
+                          data-stem-vol="vocals"
+                          aria-label="Volume stem Vocals"
+                          class="flex-1 accent-butterscotch cursor-pointer h-1"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- Guitar -->
+                    <div
+                      data-stem-card="guitar"
+                      class="rounded border border-paperLight/15 bg-[#0B0E14] p-2.5 transition-colors"
+                    >
+                      <div
+                        class="flex items-center justify-between gap-2 mb-1.5"
+                      >
+                        <div class="min-w-0">
+                          <span
+                            class="block font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-signalRed"
+                            >GUITAR</span
+                          >
+                          <span
+                            class="block font-mono text-[9px] text-paperLight/50 truncate"
+                            >Vito &amp; Robin · Lane [1][3]</span
+                          >
+                        </div>
+                        <label
+                          class="cursor-pointer shrink-0 rounded border border-paperLight/20 bg-paperLight/5 px-2 py-0.5 font-mono text-[9px] uppercase text-paperLight/85 hover:border-signalRed transition-colors"
+                        >
+                          <span data-stem-upload-label="guitar">+ File</span>
+                          <input
+                            type="file"
+                            accept="audio/*"
+                            data-stem-input="guitar"
+                            class="hidden"
+                          />
+                        </label>
+                      </div>
+                      <div class="mb-2 flex items-center justify-between gap-2">
+                        <span
+                          data-stem-file="guitar"
+                          class="font-mono text-[9px] text-paperLight/45 truncate"
+                          >Belum dimuat (Synth)</span
+                        >
+                        <span
+                          data-stem-state="guitar"
+                          class="shrink-0 font-mono text-[9px] font-bold text-paperLight/60"
+                          >100%</span
+                        >
+                      </div>
+                      <div
+                        class="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-paperLight/10"
+                      >
+                        <div
+                          data-stem-bar="guitar"
+                          class="h-full w-full rounded-full bg-signalRed transition-all duration-100"
+                        ></div>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          data-stem-mute="guitar"
+                          class="rounded border border-paperLight/20 px-2 py-0.5 font-mono text-[9px] font-bold text-paperLight/75 hover:border-signalRed transition-colors"
+                        >
+                          M
+                        </button>
+                        <button
+                          type="button"
+                          data-stem-solo="guitar"
+                          class="rounded border border-paperLight/20 px-2 py-0.5 font-mono text-[9px] font-bold text-paperLight/75 hover:border-butterscotch transition-colors"
+                        >
+                          S
+                        </button>
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          value="100"
+                          data-stem-vol="guitar"
+                          aria-label="Volume stem Guitar"
+                          class="flex-1 accent-signalRed cursor-pointer h-1"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- Bass -->
+                    <div
+                      data-stem-card="bass"
+                      class="rounded border border-paperLight/15 bg-[#0B0E14] p-2.5 transition-colors"
+                    >
+                      <div
+                        class="flex items-center justify-between gap-2 mb-1.5"
+                      >
+                        <div class="min-w-0">
+                          <span
+                            class="block font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#5B9BD5]"
+                            >BASS</span
+                          >
+                          <span
+                            class="block font-mono text-[9px] text-paperLight/50 truncate"
+                            >Jacky · Lane [4]</span
+                          >
+                        </div>
+                        <label
+                          class="cursor-pointer shrink-0 rounded border border-paperLight/20 bg-paperLight/5 px-2 py-0.5 font-mono text-[9px] uppercase text-paperLight/85 hover:border-[#5B9BD5] transition-colors"
+                        >
+                          <span data-stem-upload-label="bass">+ File</span>
+                          <input
+                            type="file"
+                            accept="audio/*"
+                            data-stem-input="bass"
+                            class="hidden"
+                          />
+                        </label>
+                      </div>
+                      <div class="mb-2 flex items-center justify-between gap-2">
+                        <span
+                          data-stem-file="bass"
+                          class="font-mono text-[9px] text-paperLight/45 truncate"
+                          >Belum dimuat (Synth)</span
+                        >
+                        <span
+                          data-stem-state="bass"
+                          class="shrink-0 font-mono text-[9px] font-bold text-paperLight/60"
+                          >100%</span
+                        >
+                      </div>
+                      <div
+                        class="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-paperLight/10"
+                      >
+                        <div
+                          data-stem-bar="bass"
+                          class="h-full w-full rounded-full bg-[#2B6CB0] transition-all duration-100"
+                        ></div>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          data-stem-mute="bass"
+                          class="rounded border border-paperLight/20 px-2 py-0.5 font-mono text-[9px] font-bold text-paperLight/75 hover:border-signalRed transition-colors"
+                        >
+                          M
+                        </button>
+                        <button
+                          type="button"
+                          data-stem-solo="bass"
+                          class="rounded border border-paperLight/20 px-2 py-0.5 font-mono text-[9px] font-bold text-paperLight/75 hover:border-butterscotch transition-colors"
+                        >
+                          S
+                        </button>
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          value="100"
+                          data-stem-vol="bass"
+                          aria-label="Volume stem Bass"
+                          class="flex-1 accent-cobalt cursor-pointer h-1"
+                        />
+                      </div>
+                    </div>
+
+                    <!-- Drums -->
+                    <div
+                      data-stem-card="drums"
+                      class="rounded border border-paperLight/15 bg-[#0B0E14] p-2.5 transition-colors"
+                    >
+                      <div
+                        class="flex items-center justify-between gap-2 mb-1.5"
+                      >
+                        <div class="min-w-0">
+                          <span
+                            class="block font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#D49B54]"
+                            >DRUMS</span
+                          >
+                          <span
+                            class="block font-mono text-[9px] text-paperLight/50 truncate"
+                            >Rifki · Lane [5]</span
+                          >
+                        </div>
+                        <label
+                          class="cursor-pointer shrink-0 rounded border border-paperLight/20 bg-paperLight/5 px-2 py-0.5 font-mono text-[9px] uppercase text-paperLight/85 hover:border-[#D49B54] transition-colors"
+                        >
+                          <span data-stem-upload-label="drums">+ File</span>
+                          <input
+                            type="file"
+                            accept="audio/*"
+                            data-stem-input="drums"
+                            class="hidden"
+                          />
+                        </label>
+                      </div>
+                      <div class="mb-2 flex items-center justify-between gap-2">
+                        <span
+                          data-stem-file="drums"
+                          class="font-mono text-[9px] text-paperLight/45 truncate"
+                          >Belum dimuat (Synth)</span
+                        >
+                        <span
+                          data-stem-state="drums"
+                          class="shrink-0 font-mono text-[9px] font-bold text-paperLight/60"
+                          >100%</span
+                        >
+                      </div>
+                      <div
+                        class="mb-2 h-1.5 w-full overflow-hidden rounded-full bg-paperLight/10"
+                      >
+                        <div
+                          data-stem-bar="drums"
+                          class="h-full w-full rounded-full bg-[#B87B32] transition-all duration-100"
+                        ></div>
+                      </div>
+                      <div class="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          data-stem-mute="drums"
+                          class="rounded border border-paperLight/20 px-2 py-0.5 font-mono text-[9px] font-bold text-paperLight/75 hover:border-signalRed transition-colors"
+                        >
+                          M
+                        </button>
+                        <button
+                          type="button"
+                          data-stem-solo="drums"
+                          class="rounded border border-paperLight/20 px-2 py-0.5 font-mono text-[9px] font-bold text-paperLight/75 hover:border-butterscotch transition-colors"
+                        >
+                          S
+                        </button>
+                        <input
+                          type="range"
+                          min="0"
+                          max="100"
+                          value="100"
+                          data-stem-vol="drums"
+                          aria-label="Volume stem Drums"
+                          class="flex-1 accent-butterscotch cursor-pointer h-1"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Live Song Info + Score HUD -->
+                <div
+                  class="mb-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4 font-mono text-[11px]"
+                >
+                  <div
+                    class="rounded bg-[#141921] px-3 py-2 border border-paperLight/10"
+                  >
+                    <span
+                      class="block text-[9px] uppercase tracking-widest text-paperLight/50"
+                      >Sumber Audio</span
+                    >
+                    <span
+                      id="rgSourceBadge"
+                      class="font-semibold text-butterscotch truncate block"
+                      >Synth Demo (132 BPM)</span
+                    >
+                  </div>
+                  <div
+                    class="rounded bg-[#141921] px-3 py-2 border border-paperLight/10"
+                  >
+                    <span
+                      class="block text-[9px] uppercase tracking-widest text-paperLight/50"
+                      >Bagian Lagu</span
+                    >
+                    <span
+                      id="rgSectionBadge"
+                      class="font-semibold text-paperLight truncate block"
+                      >00:00 · Intro Riff</span
+                    >
+                  </div>
+                  <div
+                    class="rounded bg-[#141921] px-3 py-2 border border-paperLight/10"
+                  >
+                    <span
+                      class="block text-[9px] uppercase tracking-widest text-paperLight/50"
+                      >Skor / Combo</span
+                    >
+                    <span
+                      id="rgScoreBadge"
+                      class="font-semibold text-paperLight"
+                      >0 · 0x</span
+                    >
+                  </div>
+                  <div
+                    class="rounded bg-[#141921] px-3 py-2 border border-paperLight/10"
+                  >
+                    <span
+                      class="block text-[9px] uppercase tracking-widest text-paperLight/50"
+                      >Timing</span
+                    >
+                    <span
+                      id="rgJudgeBadge"
+                      class="font-semibold text-butterscotch"
+                      >SIAP MAIN</span
+                    >
+                  </div>
+                </div>
+
+                <!-- 60FPS Rhythm Highway Canvas -->
+                <div
+                  class="rg-highway-3d relative h-72 sm:h-80 w-full overflow-hidden rounded border border-paperLight/15 bg-[#080A0E]"
+                >
+                  <canvas id="rgCanvas" class="h-full w-full block"></canvas>
+                  <!-- Floating Lyric / Cue Banner -->
+                  <div
+                    id="rgLyricCue"
+                    class="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full bg-slateInk/85 border border-paperLight/15 px-4 py-1 font-mono text-[11px] text-paperLight/90 backdrop-blur-sm whitespace-nowrap max-w-[92%] truncate"
+                  >
+                    Tekan “Full Play” atau muat CRAWLING BACK HOME FIX.wav
+                  </div>
+                </div>
+
+                <!-- Progress Scrubber + Touch Tap Pads -->
+                <div
+                  class="mt-3 flex items-center gap-3 font-mono text-[10px] text-paperLight/65"
+                >
+                  <span id="rgTimeCur">00:00</span>
+                  <input
+                    id="rgScrub"
+                    type="range"
+                    min="0"
+                    max="263"
+                    value="0"
+                    step="0.5"
+                    class="flex-1 accent-butterscotch cursor-pointer"
+                    aria-label="Posisi lagu Crawling Back Home"
+                  />
+                  <span id="rgTimeDur">04:23</span>
+                </div>
+
+                <div class="mt-3 grid grid-cols-5 gap-2">
+                  <button
+                    type="button"
+                    data-rg-lane="0"
+                    class="rg-tap-pad rounded bg-signalRed/25 border border-signalRed/60 py-2 font-mono text-[10px] font-bold text-paperLight active:scale-95 transition-transform"
+                  >
+                    [1] VITO
+                  </button>
+                  <button
+                    type="button"
+                    data-rg-lane="1"
+                    class="rg-tap-pad rounded bg-butterscotch/25 border border-butterscotch/60 py-2 font-mono text-[10px] font-bold text-paperLight active:scale-95 transition-transform"
+                  >
+                    [2] ERL
+                  </button>
+                  <button
+                    type="button"
+                    data-rg-lane="2"
+                    class="rg-tap-pad rounded bg-moss/40 border border-moss py-2 font-mono text-[10px] font-bold text-paperLight active:scale-95 transition-transform"
+                  >
+                    [3] ROBIN
+                  </button>
+                  <button
+                    type="button"
+                    data-rg-lane="3"
+                    class="rg-tap-pad rounded bg-cobalt/30 border border-cobalt py-2 font-mono text-[10px] font-bold text-paperLight active:scale-95 transition-transform"
+                  >
+                    [4] JACKY
+                  </button>
+                  <button
+                    type="button"
+                    data-rg-lane="4"
+                    class="rg-tap-pad rounded bg-[#7A5423]/40 border border-[#B07A35] py-2 font-mono text-[10px] font-bold text-paperLight active:scale-95 transition-transform"
+                  >
+                    [5] RIFKI
+                  </button>
+                </div>
+              </div>
+
+              <div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-12">
+                <div
+                  class="lg:col-span-8 rounded-md border border-paperLight/15 bg-[#0B0E11] p-3 relative overflow-hidden"
+                >
+                  <div
+                    class="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-paperLight/55"
+                  >
+                    <span>LIVE ANALOG OSCILLOSCOPE</span>
+                    <span id="audioStatusText" class="text-butterscotch"
+                      >STANDBY — KLIK PEDAL</span
+                    >
+                  </div>
+                  <div class="relative h-28 w-full">
+                    <canvas
+                      id="oscCanvas"
+                      class="h-full w-full block rounded bg-[#080A0D]"
+                    ></canvas>
+                  </div>
+                </div>
+
+                <div
+                  class="lg:col-span-4 rounded-md border border-paperLight/15 bg-slateDeep/90 p-4 flex flex-col justify-between gap-4"
+                >
+                  <div>
+                    <div
+                      class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight/80 mb-1.5"
+                    >
+                      <label for="bpmSlider">Tempo (BPM)</label>
+                      <span
+                        id="bpmReadout"
+                        class="text-butterscotch font-semibold"
+                        >118 BPM</span
+                      >
+                    </div>
+                    <input
+                      id="bpmSlider"
+                      type="range"
+                      min="90"
+                      max="155"
+                      value="118"
+                      class="w-full accent-butterscotch cursor-pointer"
+                    />
+                  </div>
+                  <div>
+                    <div
+                      class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight/80 mb-1.5"
+                    >
+                      <label for="fuzzSlider">Fuzz / Grit</label>
+                      <span
+                        id="fuzzReadout"
+                        class="text-signalRed font-semibold"
+                        >65%</span
+                      >
+                    </div>
+                    <input
+                      id="fuzzSlider"
+                      type="range"
+                      min="10"
+                      max="100"
+                      value="65"
+                      class="w-full accent-signalRed cursor-pointer"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="mb-3 flex flex-wrap items-center justify-between gap-2 rounded border border-paperLight/10 bg-[#0C0F14]/90 px-3.5 py-2 font-mono text-[10px]"
+              >
+                <div class="flex items-center gap-2">
+                  <span
+                    id="pedalModeDot"
+                    class="h-2 w-2 rounded-full bg-butterscotch"
+                  ></span>
+                  <span
+                    id="pedalModeBadge"
+                    class="uppercase tracking-[0.12em] text-paperLight/80"
+                    >PEDALBOARD: MODE SYNTH STOMPBOX (KLIK UNTUK
+                    SOUNDCHECK)</span
+                  >
+                </div>
+                <span id="pedalStemHint" class="text-paperLight/50"
+                  >Muat stem di atas agar pedal mengontrol Mute/Aktif stem
+                  asli</span
+                >
+              </div>
+              <div
+                id="pedalBoardGrid"
+                class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03 / THE FIVE GUYS (35mm Darkroom Contact Sheet over Graffiti Canvas) -->
+        <section
+          id="personel"
+          class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 scroll-mt-16"
+        >
+          <div
+            class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-8"
+          >
+            <div>
+              <p
+                class="font-mono text-[11px] uppercase tracking-[0.18em] text-butterscotch mb-2"
+              >
+                03 / 35MM CONTACT SHEET
+              </p>
+              <h2
+                class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-paperLight drop-shadow"
+              >
+                The Five Guys
+              </h2>
+              <p class="mt-2 max-w-xl text-sm sm:text-base text-paperLight/80">
+                Pilih foto untuk membaca profil personel.
+              </p>
+            </div>
+
+            <div
+              class="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter personel berdasarkan posisi"
+            >
+              <button
+                type="button"
+                data-member-filter="all"
+                class="member-filter rounded-full bg-butterscotch px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slateInk transition-colors"
+              >
+                Semua (5)
+              </button>
+              <button
+                type="button"
+                data-member-filter="guitar"
+                class="member-filter rounded-full border border-paperLight/25 bg-[#15191F]/85 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch transition-colors"
+              >
+                Gitar
+              </button>
+              <button
+                type="button"
+                data-member-filter="vocals"
+                class="member-filter rounded-full border border-paperLight/25 bg-[#15191F]/85 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch transition-colors"
+              >
+                Vokal
+              </button>
+              <button
+                type="button"
+                data-member-filter="rhythm"
+                class="member-filter rounded-full border border-paperLight/25 bg-[#15191F]/85 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch transition-colors"
+              >
+                Rhythm
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="rounded-md bg-[#14181E]/90 backdrop-blur-md p-4 sm:p-6 shadow-2xl border border-paperLight/15"
+          >
+            <div
+              class="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-butterscotch/85"
+            >
+              <span>SPOOR 400TX · MELAWAI JUMP SESSION</span>
+              <span class="hidden sm:inline">CLICK FRAME TO INSPECT BIO</span>
+            </div>
+            <div
+              class="film-sprockets mb-4 rounded-sm"
+              aria-hidden="true"
+            ></div>
+
+            <div
+              id="membersGrid"
+              class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5"
+            ></div>
+
+            <div
+              class="film-sprockets mt-4 rounded-sm"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </section>
+
+        <!-- 04 / CLEAN EDITORIAL TEASER STRIP TO MERCH & GALERI PAGES -->
+        <section class="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-24">
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- Teaser Card: Merch Store -->
+            <div
+              class="rebel-panel group flex flex-col justify-between rounded-md p-6 sm:p-7 shadow-2xl transition-colors hover:border-butterscotch/50"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p
+                    class="font-mono text-[10px] uppercase tracking-[0.18em] text-signalRed mb-1.5"
+                  >
+                    HALAMAN TERPISAH · STORE
+                  </p>
+                  <h3
+                    class="font-display text-2xl sm:text-3xl font-bold text-paperLight"
+                  >
+                    Merch Drop 01
+                  </h3>
+                  <p
+                    class="mt-2 text-xs sm:text-sm text-paperLight/75 leading-relaxed"
+                  >
+                    Boxy Tee 240gsm, Raw Canvas Tote, dan Washed Dad Cap bergaya
+                    neo-ekspresionis lengkap dengan <em>size chart</em> &amp;
+                    tas <em>pre-order</em>.
+                  </p>
+                </div>
+                <img
+                  src="media/c09865c767b1ed.jpg"
+                  alt="Preview Merch Drop 01 SPOOR"
+                  class="h-20 w-20 sm:h-24 sm:w-24 shrink-0 rounded-sm object-cover border border-paperLight/20 transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+              <div
+                class="mt-6 pt-4 border-t border-dashed border-paperLight/15 flex items-center justify-between gap-3"
+              >
+                <span
+                  class="font-mono text-[10px] uppercase tracking-[0.14em] text-butterscotch"
+                  >3 Item Konsep · Mulai Rp 145rb</span
+                >
+                <a
+                  href="#/merch"
+                  data-route="merch"
+                  class="inline-flex items-center gap-1.5 rounded-full bg-butterscotch px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-slateInk hover:bg-butterscotch/90 transition-colors"
+                >
+                  Buka Store →
+                </a>
+              </div>
+            </div>
+
+            <!-- Teaser Card: Galeri & Arsip -->
+            <div
+              class="rebel-panel group flex flex-col justify-between rounded-md p-6 sm:p-7 shadow-2xl transition-colors hover:border-butterscotch/50"
+            >
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p
+                    class="font-mono text-[10px] uppercase tracking-[0.18em] text-butterscotch mb-1.5"
+                  >
+                    HALAMAN TERPISAH · ARSIP
+                  </p>
+                  <h3
+                    class="font-display text-2xl sm:text-3xl font-bold text-paperLight"
+                  >
+                    Galeri &amp; Frames
+                  </h3>
+                  <p
+                    class="mt-2 text-xs sm:text-sm text-paperLight/75 leading-relaxed"
+                  >
+                    Dari panggung sampai barisan penonton. Buka foto konser dan
+                    arsip visual SPOOR.
+                  </p>
+                </div>
+                <div class="flex -space-x-4 shrink-0 pt-1">
+                  <img
+                    src="assets/live/00-sm.webp"
+                    class="live-preview"
+                    loading="lazy"
+                    alt="SPOOR di panggung"
+                  />
+                </div>
+              </div>
+              <div
+                class="mt-6 pt-4 border-t border-dashed border-paperLight/15 flex items-center justify-between gap-3"
+              >
+                <span
+                  class="font-mono text-[10px] uppercase tracking-[0.14em] text-paperLight/65"
+                  ><span data-live-count></span> foto konser</span
+                >
+                <a
+                  href="#/galeri"
+                  data-route="galeri"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-paperLight/30 bg-[#14181E] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch hover:text-butterscotch transition-colors"
+                >
+                  Lihat Galeri →
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 / BECOME A SPOORTER (NEWSLETTER) & KOLOM KOMENTAR -->
+        <section
+          id="komunitas"
+          class="border-t border-paperLight/15 bg-[#11151B]/92 backdrop-blur-md py-16 sm:py-24 scroll-mt-16"
+        >
+          <div class="mx-auto max-w-6xl px-5 sm:px-8">
+            <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+              <!-- Left: BECOME A SPOORTER! Newsletter -->
+              <div id="spoorter" class="lg:col-span-5">
+                <div
+                  class="rounded-md border border-butterscotch/40 bg-[#171C23] p-6 sm:p-7 shadow-2xl relative overflow-hidden"
+                >
+                  <div
+                    class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-signalRed/15 blur-xl pointer-events-none"
+                    aria-hidden="true"
+                  ></div>
+                  <p
+                    class="font-mono text-[11px] uppercase tracking-[0.18em] text-butterscotch mb-2"
+                  >
+                    06A / NEWSLETTER
+                  </p>
+                  <h2
+                    class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-paperLight"
+                  >
+                    Become a Spoorter<span class="text-signalRed">!</span>
+                  </h2>
+                  <p class="mt-3 text-sm leading-relaxed text-paperLight/75">
+                    Masuk daftar dalam untuk info rilis lagu baru, jadwal
+                    manggung rahasia di Jabodetabek, dan akses awal
+                    <em>merch drop</em> sebelum ludes. Tanpa spam korporat.
+                  </p>
+
+                  <!-- Newsletter Form -->
+                  <form id="spoorterForm" class="mt-6 space-y-3.5" novalidate>
+                    <div>
+                      <label
+                        for="spoorterName"
+                        class="block font-mono text-[10px] uppercase tracking-[0.14em] text-paperLight/65 mb-1"
+                        >Nama Panggilan</label
+                      >
+                      <input
+                        id="spoorterName"
+                        type="text"
+                        placeholder="Mis. Dimas / Anak Bekasi"
+                        class="w-full rounded border border-paperLight/20 bg-[#0F1318] px-3.5 py-2.5 text-sm text-paperLight placeholder:text-paperLight/35 focus:border-butterscotch focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        for="spoorterEmail"
+                        class="block font-mono text-[10px] uppercase tracking-[0.14em] text-paperLight/65 mb-1"
+                        >Email *</label
+                      >
+                      <input
+                        id="spoorterEmail"
+                        type="email"
+                        required
+                        placeholder="kamu@email.com"
+                        class="w-full rounded border border-paperLight/20 bg-[#0F1318] px-3.5 py-2.5 text-sm text-paperLight placeholder:text-paperLight/35 focus:border-butterscotch focus:outline-none"
+                      />
+                    </div>
+                    <p
+                      id="spoorterError"
+                      class="hidden text-xs font-medium text-signalRed"
+                    ></p>
+                    <button
+                      type="submit"
+                      class="w-full rounded-full bg-butterscotch py-3 font-mono text-xs font-bold uppercase tracking-[0.14em] text-slateInk hover:bg-butterscotch/90 transition-colors"
+                    >
+                      Gabung Jadi Spoorter →
+                    </button>
+                  </form>
+
+                  <!-- Active Spoorter Member Pass (shown after signup) -->
+                  <div
+                    id="spoorterPassBox"
+                    class="hidden mt-6 rounded border border-butterscotch/50 bg-[#0F1318] p-4"
+                  >
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span
+                        class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-butterscotch"
+                        >OFFICIAL SPOORTER PASS</span
+                      >
+                      <span
+                        id="spoorterPassCode"
+                        class="rounded bg-signalRed/20 px-2 py-0.5 font-mono text-[10px] text-signalRed"
+                        >#SPR-2026</span
+                      >
+                    </div>
+                    <p
+                      id="spoorterPassInfo"
+                      class="text-sm font-medium text-paperLight"
+                    ></p>
+                    <p class="mt-1 text-xs">
+                      Demo lokal: data hanya tersimpan di browser ini. Tidak ada
+                      email yang dikirim.
+                    </p>
+                    <button
+                      id="spoorterResetBtn"
+                      type="button"
+                      class="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-paperLight/60 underline hover:text-butterscotch"
+                    >
+                      Ganti email
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: KOLOM KOMENTAR (Fan Wall) -->
+              <div class="lg:col-span-7">
+                <div class="rebel-panel rounded-md p-6 sm:p-7 shadow-2xl">
+                  <div
+                    class="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-dashed border-paperLight/20 pb-4"
+                  >
+                    <div>
+                      <p
+                        class="font-mono text-[11px] uppercase tracking-[0.18em] text-signalRed mb-1"
+                      >
+                        06B / FAN WALL
+                      </p>
+                      <h3
+                        class="font-display text-2xl sm:text-3xl font-bold text-paperLight"
+                      >
+                        Kolom Komentar
+                      </h3>
+                    </div>
+                    <span
+                      id="commentCountBadge"
+                      class="rounded-full border border-paperLight/20 px-3 py-1 font-mono text-[11px] text-butterscotch"
+                      >1 catatan</span
+                    >
+                  </div>
+
+                  <!-- Comment Composer -->
+                  <form id="commentForm" class="space-y-3 mb-6" novalidate>
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <input
+                        id="commentAuthor"
+                        type="text"
+                        required
+                        placeholder="Nama kamu *"
+                        class="w-full rounded border border-paperLight/20 bg-[#0F1318] px-3.5 py-2.5 text-sm text-paperLight placeholder:text-paperLight/35 focus:border-signalRed focus:outline-none"
+                      />
+                      <select
+                        id="commentMood"
+                        class="w-full rounded border border-paperLight/20 bg-[#0F1318] px-3.5 py-2.5 text-sm text-paperLight focus:border-signalRed focus:outline-none"
+                      >
+                        <option value="🔥 Smoking Kills">
+                          🔥 Smoking Kills
+                        </option>
+                        <option value="🎸 Request Gig">🎸 Request Gig</option>
+                        <option value="💀 Organized Chaos">
+                          💀 Organized Chaos
+                        </option>
+                        <option value="⚡ Spoorter Note">
+                          ⚡ Spoorter Note
+                        </option>
+                      </select>
+                    </div>
+                    <textarea
+                      id="commentText"
+                      rows="2"
+                      required
+                      placeholder="Tulis komentar, kesan lagu, atau request kota manggung... *"
+                      class="w-full rounded border border-paperLight/20 bg-[#0F1318] px-3.5 py-2.5 text-sm text-paperLight placeholder:text-paperLight/35 focus:border-signalRed focus:outline-none resize-none"
+                    ></textarea>
+                    <p
+                      id="commentError"
+                      class="hidden text-xs font-medium text-signalRed"
+                    ></p>
+                    <div class="flex items-center justify-between gap-3">
+                      <span class="font-mono text-[10px] text-paperLight/50"
+                        >Komentar tampil langsung &amp; tersimpan lokal</span
+                      >
+                      <button
+                        type="submit"
+                        class="rounded-full bg-signalRed px-5 py-2 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-paperLight hover:bg-signalRedDark transition-colors"
+                      >
+                        Kirim Komentar
+                      </button>
+                    </div>
+                  </form>
+
+                  <!-- Comments List -->
+                  <div
+                    id="commentsList"
+                    class="space-y-3 max-h-[380px] overflow-y-auto custom-scroll pr-1"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 / MANIFESTO & JABODETABEK SIGNAL TUNER -->
+        <section
+          id="manifesto"
+          class="border-y border-paperLight/15 bg-[#13171D]/90 backdrop-blur-md py-16 sm:py-24 scroll-mt-16"
+        >
+          <div class="mx-auto max-w-6xl px-5 sm:px-8">
+            <div
+              class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center"
+            >
+              <div class="lg:col-span-6 space-y-6">
+                <div
+                  class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-butterscotch font-semibold"
+                >
+                  <span>06 / MANIFESTO &amp; SIGNAL TUNER</span>
+                </div>
+                <h2
+                  class="font-display text-3xl sm:text-4xl font-bold leading-tight tracking-tight text-paperLight"
+                >
+                  “We aren’t here to look good in your photos.”
+                </h2>
+                <p
+                  class="text-sm sm:text-base leading-relaxed text-paperLight/80"
+                >
+                  Berangkat dari Jakarta pada 2026, SPOOR memilih untuk
+                  terdengar persis seperti diri mereka sendiri:
+                  <em>intrusive, eccentric, and a little bit mad.</em> Gelombang
+                  pendengar awal mereka paling padat terdeteksi di lima titik
+                  Jabodetabek.
+                </p>
+
+                <figure
+                  class="rounded-sm border border-paperLight/20 bg-paperLight text-slateInk p-2 max-w-md -rotate-1 shadow-xl"
+                >
+                  <div
+                    class="overflow-hidden rounded-[2px] bg-slateInk" style="aspect-ratio:4/5"
+                  >
+                    <img
+                      src="media/74fb9bc868148f.webp"
+                      alt="Lima personel SPOOR berpose di sekitar motor Yamaha di tepi jalan"
+                      class="h-full w-full object-cover max-w-full"
+                    />
+                  </div>
+                  <figcaption
+                    class="mt-2 px-1 font-mono text-[10px] uppercase tracking-[0.14em] text-slateDeep"
+                  >
+                    FIG. 02 — SPOOR · NOT ABOUT TRAINS.
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div
+                  class="rounded-md border border-paperLight/20 bg-paperLight text-slateInk p-6 sm:p-8 shadow-2xl"
+                >
+                  <div
+                    class="flex flex-wrap items-baseline justify-between gap-2 border-b border-dashed border-slateInk/20 pb-4 mb-5"
+                  >
+                    <div>
+                      <h3 class="font-display text-xl font-bold text-slateInk">
+                        Kota Pendengar Teratas
+                      </h3>
+                      <p
+                        class="font-mono text-[11px] uppercase tracking-[0.12em] text-slateDeep/70 mt-0.5"
+                      >
+                        Klik kota untuk menyetel frekuensi sinyal
+                      </p>
+                    </div>
+                    <span
+                      id="tunerBadge"
+                      class="rounded-full bg-slateInk px-3 py-1 font-mono text-[11px] font-semibold text-butterscotch"
+                    >
+                      98.4 MHz · Bekasi
+                    </span>
+                  </div>
+
+                  <div class="mb-6 rounded bg-slateInk p-3.5 text-paperLight">
+                    <div
+                      class="flex items-center justify-between font-mono text-[10px] text-paperLight/60 mb-2"
+                    >
+                      <span>88 MHz</span>
+                      <span
+                        id="tunerReadoutText"
+                        class="text-butterscotch font-semibold"
+                        >SIGNAL LOCKED: BEKASI, ID (8 PENDENGAR)</span
+                      >
+                      <span>108 MHz</span>
+                    </div>
+                    <div
+                      class="relative h-3 rounded-full bg-slateDeep overflow-hidden"
+                    >
+                      <div
+                        class="absolute inset-0 opacity-30"
+                        style="
+                          background-image: repeating-linear-gradient(
+                            90deg,
+                            #f2efe9 0px,
+                            #f2efe9 1px,
+                            transparent 1px,
+                            transparent 10px
+                          );
+                        "
+                      ></div>
+                      <div
+                        id="tunerNeedle"
+                        class="absolute top-0 bottom-0 w-1.5 bg-signalRed rounded-full transition-all duration-300"
+                        style="left: 16%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div id="citiesChart" class="space-y-3.5"></div>
+
+                  <div
+                    class="mt-7 border-t border-dashed border-slateInk/20 pt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-slateDeep/75"
+                  >
+                    <span
+                      >Total Top 5 Cities:
+                      <strong class="text-slateInk">34</strong> dari 38
+                      pendengar bulanan</span
+                    >
+                    <span>SPOTIFY DATA · 2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 / LIVE, PRESS KIT & BOOKING -->
+        <section
+          id="booking"
+          class="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 scroll-mt-16"
+        >
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-5 flex flex-col justify-between gap-8">
+              <div>
+                <p
+                  class="font-mono text-[11px] uppercase tracking-[0.18em] text-butterscotch mb-2"
+                >
+                  07 / LIVE &amp; BOOKING
+                </p>
+                <h2
+                  class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-paperLight drop-shadow"
+                >
+                  Ajak SPOOR Main
+                </h2>
+                <p
+                  class="mt-3 text-sm sm:text-base leading-relaxed text-paperLight/80"
+                >
+                  Terbuka untuk <em>gig</em> kampus, panggung komunitas,
+                  kolaborasi konten, dan liputan media di area Jakarta, Bekasi,
+                  Tangerang, dan sekitarnya.
+                </p>
+
+                <div class="rebel-panel mt-6 rounded-md p-4">
+                  <div class="flex items-center gap-2.5">
+                    <span class="relative flex h-2.5 w-2.5">
+                      <span
+                        class="absolute inline-flex h-full w-full animate-ping rounded-full bg-signalRed opacity-60"
+                      ></span>
+                      <span
+                        class="relative inline-flex h-2.5 w-2.5 rounded-full bg-signalRed"
+                      ></span>
+                    </span>
+                    <span
+                      class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-paperLight"
+                      >Status: Open for Gigs</span
+                    >
+                  </div>
+                  <p class="mt-2 text-xs text-paperLight/75 leading-relaxed">
+                    Jadwal manggung terbaru juga diumumkan lewat Instagram dan
+                    TikTok
+                    <a
+                      href="https://instagram.com/spoor.wav"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline text-butterscotch font-medium"
+                      >@spoor.wav</a
+                    >.
+                  </p>
+                </div>
+              </div>
+
+              <div class="rebel-panel rounded-md border-dashed p-5">
+                <p
+                  class="font-mono text-[11px] uppercase tracking-[0.14em] text-butterscotch font-semibold"
+                >
+                  Electronic Press Kit (EPK)
+                </p>
+                <p
+                  class="mt-1.5 text-xs sm:text-sm text-paperLight/75 leading-relaxed"
+                >
+                  Lihat daftar aset siap pakai untuk promotor &amp; media (bio
+                  resmi, tautan rilis, dan foto band &amp; personel).
+                </p>
+                <button
+                  id="openPressModalBtn"
+                  type="button"
+                  class="mt-4 inline-flex items-center gap-2 rounded-full border border-butterscotch bg-transparent px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-butterscotch hover:bg-butterscotch hover:text-slateInk transition-colors"
+                >
+                  Lihat Checklist EPK
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div
+                id="bookingPaper"
+                class="rounded-md border border-paperLight/20 bg-paperLight text-slateInk p-6 sm:p-8 shadow-2xl"
+              >
+                <div class="mb-5 flex items-baseline justify-between gap-2">
+                  <h3 class="font-display text-xl font-bold text-slateInk">
+                    Draft Pesan Booking
+                  </h3>
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateDeep/70"
+                    >Siap Salin ke DM / WA</span
+                  >
+                </div>
+
+                <form id="bookingForm" class="space-y-4" novalidate>
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        for="bookName"
+                        class="block font-mono text-[11px] uppercase tracking-[0.12em] text-slateDeep mb-1.5"
+                        >Nama / Komunitas *</label
+                      >
+                      <input
+                        id="bookName"
+                        type="text"
+                        required
+                        placeholder="Mis. Panitia Fest Kemang"
+                        class="w-full rounded border border-slateInk/25 bg-paper px-3.5 py-2.5 text-sm text-slateInk placeholder:text-slateDeep/50 focus:border-signalRed focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        for="bookType"
+                        class="block font-mono text-[11px] uppercase tracking-[0.12em] text-slateDeep mb-1.5"
+                        >Kebutuhan</label
+                      >
+                      <select
+                        id="bookType"
+                        class="w-full rounded border border-slateInk/25 bg-paper px-3.5 py-2.5 text-sm text-slateInk focus:border-signalRed focus:outline-none"
+                      >
+                        <option value="Live Gig / Panggung">
+                          Live Gig / Panggung
+                        </option>
+                        <option value="Kolaborasi Konten">
+                          Kolaborasi Konten
+                        </option>
+                        <option value="Liputan / Interview">
+                          Liputan / Interview
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        for="bookDate"
+                        class="block font-mono text-[11px] uppercase tracking-[0.12em] text-slateDeep mb-1.5"
+                        >Perkiraan Tanggal</label
+                      >
+                      <input
+                        id="bookDate"
+                        type="date"
+                        class="w-full rounded border border-slateInk/25 bg-paper px-3.5 py-2.5 text-sm text-slateInk focus:border-signalRed focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        for="bookLocation"
+                        class="block font-mono text-[11px] uppercase tracking-[0.12em] text-slateDeep mb-1.5"
+                        >Lokasi / Venue *</label
+                      >
+                      <input
+                        id="bookLocation"
+                        type="text"
+                        required
+                        placeholder="Mis. Jakarta Selatan"
+                        class="w-full rounded border border-slateInk/25 bg-paper px-3.5 py-2.5 text-sm text-slateInk placeholder:text-slateDeep/50 focus:border-signalRed focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      for="bookNote"
+                      class="block font-mono text-[11px] uppercase tracking-[0.12em] text-slateDeep mb-1.5"
+                      >Catatan Singkat</label
+                    >
+                    <textarea
+                      id="bookNote"
+                      rows="3"
+                      placeholder="Durasi set, line-up, atau konsep acara..."
+                      class="w-full rounded border border-slateInk/25 bg-paper px-3.5 py-2.5 text-sm text-slateInk placeholder:text-slateDeep/50 focus:border-signalRed focus:outline-none resize-none"
+                    ></textarea>
+                  </div>
+
+                  <p
+                    id="bookingError"
+                    class="hidden text-xs font-medium text-signalRed"
+                  ></p>
+
+                  <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button
+                      type="submit"
+                      class="inline-flex items-center gap-2 rounded-full bg-signalRed px-6 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.12em] text-paperLight hover:bg-signalRedDark transition-colors"
+                    >
+                      Buat Draft Pesan
+                    </button>
+                    <button
+                      id="resetBookingBtn"
+                      type="button"
+                      class="rounded-full border border-slateInk/25 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-slateDeep hover:text-slateInk hover:border-slateInk transition-colors"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                </form>
+
+                <div
+                  id="bookingDraftBox"
+                  class="hidden mt-6 rounded border border-moss/35 bg-paper p-4"
+                >
+                  <div
+                    class="flex flex-wrap items-center justify-between gap-2 mb-2"
+                  >
+                    <span
+                      class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-moss"
+                      >Draft Siap Kirim</span
+                    >
+                    <button
+                      id="copyDraftBtn"
+                      type="button"
+                      class="font-mono text-[11px] font-semibold text-signalRed hover:underline"
+                    >
+                      Salin Teks
+                    </button>
+                  </div>
+                  <pre
+                    id="bookingDraftText"
+                    class="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-slateDeep"
+                  ></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- END #page-home -->
+
+      <!-- =====================================================
+         DEDICATED PAGE: MERCH STORE (#/merch)
+         ===================================================== -->
+      <div id="page-merch" class="page-view hidden min-h-[82vh]">
+        <section
+          id="merch"
+          class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14"
+        >
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <a
+              href="#/"
+              data-route="home"
+              class="inline-flex items-center gap-2 rounded-full border border-paperLight/25 bg-[#14181E]/85 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-paperLight/85 hover:border-butterscotch hover:text-butterscotch transition-colors"
+            >
+              ← Kembali ke Home
+            </a>
+            <span
+              class="font-mono text-[11px] uppercase tracking-[0.16em] text-paperLight/60"
+              >SPOOR STORE · DROP 01</span
+            >
+          </div>
+
+          <div class="rebel-panel rounded-md p-6 sm:p-8 mb-8">
+            <div
+              class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
+            >
+              <div>
+                <p
+                  class="font-mono text-[11px] uppercase tracking-[0.18em] text-signalRed mb-2"
+                >
+                  OFFICIAL CONCEPT STORE
+                </p>
+                <h1
+                  class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-paperLight"
+                >
+                  Wear the Organized Chaos
+                </h1>
+                <p
+                  class="mt-2 max-w-2xl text-sm sm:text-base text-paperLight/75"
+                >
+                  Edisi perdana <em>capsule merch</em> SPOOR dengan grafis
+                  neo-ekspresionis. Pilih ukuran, cek panduan ukuran di bawah,
+                  lalu masukkan ke Tas Pre-Order untuk membuat draft pesan ke
+                  <code>@spoor.wav</code>.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  id="toggleSizeChartBtn"
+                  type="button"
+                  class="rounded-full border border-paperLight/30 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch hover:text-butterscotch transition-colors"
+                >
+                  Panduan Ukuran
+                </button>
+                <button
+                  id="merchViewBagBtn"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-full bg-butterscotch px-4 py-2 font-mono text-xs font-bold uppercase tracking-[0.12em] text-slateInk hover:bg-butterscotch/90 transition-colors"
+                >
+                  <span
+                    >Lihat Tas Pre-Order (<span id="merchBagCountInline">0</span
+                    >)</span
+                  >
+                </button>
+              </div>
+            </div>
+
+            <!-- Collapsible Clean Size Chart -->
+            <div
+              id="sizeChartBox"
+              class="hidden mt-6 pt-5 border-t border-dashed border-paperLight/20"
+            >
+              <p
+                class="font-mono text-[10px] uppercase tracking-[0.16em] text-butterscotch mb-3"
+              >
+                SIZE CHART — HEAVYWEIGHT BOXY TEE (CM)
+              </p>
+              <div class="overflow-x-auto">
+                <table
+                  class="w-full max-w-md text-left font-mono text-xs text-paperLight/85"
+                >
+                  <thead>
+                    <tr
+                      class="border-b border-paperLight/20 text-paperLight/55"
+                    >
+                      <th class="py-2 pr-4">Size</th>
+                      <th class="py-2 pr-4">Lebar Dada</th>
+                      <th class="py-2 pr-4">Panjang</th>
+                      <th class="py-2">Fit</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-paperLight/10">
+                    <tr>
+                      <td class="py-2 pr-4 font-bold text-butterscotch">S</td>
+                      <td class="py-2 pr-4">54 cm</td>
+                      <td class="py-2 pr-4">68 cm</td>
+                      <td class="py-2">Boxy</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 pr-4 font-bold text-butterscotch">M</td>
+                      <td class="py-2 pr-4">57 cm</td>
+                      <td class="py-2 pr-4">70 cm</td>
+                      <td class="py-2">Boxy</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 pr-4 font-bold text-butterscotch">L</td>
+                      <td class="py-2 pr-4">60 cm</td>
+                      <td class="py-2 pr-4">73 cm</td>
+                      <td class="py-2">Oversized</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 pr-4 font-bold text-butterscotch">XL</td>
+                      <td class="py-2 pr-4">63 cm</td>
+                      <td class="py-2 pr-4">75 cm</td>
+                      <td class="py-2">Oversized</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Merch Category Filter -->
+          <div
+            class="mb-6 flex flex-wrap gap-2"
+            role="group"
+            aria-label="Filter kategori merch"
+          >
+            <button
+              type="button"
+              data-merch-cat="all"
+              class="merch-cat-btn rounded-full bg-signalRed px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-paperLight transition-colors"
+            >
+              Semua (3)
+            </button>
+            <button
+              type="button"
+              data-merch-cat="apparel"
+              class="merch-cat-btn rounded-full border border-paperLight/25 bg-[#15191F]/85 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch transition-colors"
+            >
+              Apparel
+            </button>
+            <button
+              type="button"
+              data-merch-cat="aksesoris"
+              class="merch-cat-btn rounded-full border border-paperLight/25 bg-[#15191F]/85 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch transition-colors"
+            >
+              Aksesoris
+            </button>
+          </div>
+
+          <div
+            id="merchGrid"
+            class="grid grid-cols-1 gap-7 md:grid-cols-3"
+          ></div>
+
+          <!-- Clean Pre-Order Info Strip -->
+          <div
+            class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3 rebel-panel rounded-md p-5 font-mono text-xs"
+          >
+            <div>
+              <p
+                class="text-butterscotch font-semibold uppercase tracking-wider"
+              >
+                01 · Sistem Pre-Order
+              </p>
+              <p class="mt-1 font-sans text-paperLight/70">
+                Produksi batch kecil untuk menjaga kualitas sablon &amp; bahan.
+              </p>
+            </div>
+            <div>
+              <p
+                class="text-butterscotch font-semibold uppercase tracking-wider"
+              >
+                02 · Pengiriman ID
+              </p>
+              <p class="mt-1 font-sans text-paperLight/70">
+                Kirim dari Jakarta ke seluruh Indonesia atau ambil langsung saat
+                gig.
+              </p>
+            </div>
+            <div>
+              <p
+                class="text-butterscotch font-semibold uppercase tracking-wider"
+              >
+                03 · Konfirmasi DM
+              </p>
+              <p class="mt-1 font-sans text-paperLight/70">
+                Salin draft dari Tas Pre-Order lalu kirim ke Instagram
+                <code>@spoor.wav</code>.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <!-- END #page-merch -->
+
+      <!-- =====================================================
+         DEDICATED PAGE: GALERI & ARSIP VISUAL (#/galeri)
+         ===================================================== -->
+      <div id="page-galeri" class="page-view hidden min-h-[82vh]">
+        <section
+          id="galeri"
+          class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14"
+        >
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <a
+              href="#/"
+              data-route="home"
+              class="inline-flex items-center gap-2 rounded-full border border-paperLight/25 bg-[#14181E]/85 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-paperLight/85 hover:border-butterscotch hover:text-butterscotch transition-colors"
+            >
+              ← Kembali ke Home
+            </a>
+            <span
+              class="font-mono text-[11px] uppercase tracking-[0.16em] text-paperLight/60"
+              >VISUAL ARCHIVE · 2026</span
+            >
+          </div>
+
+          <div
+            class="rebel-panel rounded-md p-6 sm:p-8 mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"
+          >
+            <div>
+              <p
+                class="font-mono text-[11px] uppercase tracking-[0.18em] text-butterscotch mb-2"
+              >
+                GALERI &amp; ARSIP VISUAL
+              </p>
+              <h1
+                class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-paperLight"
+              >
+                Frames &amp; Chaos
+              </h1>
+              <p class="mt-2 max-w-2xl text-sm sm:text-base text-paperLight/75">
+                Dari panggung ke tengah penonton. Pilih foto untuk melihat
+                bingkai utuh.
+              </p>
+            </div>
+
+            <div
+              class="flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter galeri foto"
+            >
+              <div id="photoFilters"></div>
+            </div>
+          </div>
+
+          <div
+            id="galleryGrid"
+            class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          ></div>
+        </section>
+      </div>
+      <!-- END #page-galeri -->
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="border-t border-paperLight/15 bg-[#0E1115]/95 text-paperLight py-12"
+    >
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div
+          class="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div>
+            <p
+              class="font-mono text-xs uppercase tracking-[0.16em] text-paperLight/75"
+            >
+              © 2026 Spoor · ℗ 2026 Netrilis Music · Jakarta, ID
+            </p>
+          </div>
+
+          <div
+            class="flex flex-wrap items-center gap-5 font-mono text-xs uppercase tracking-[0.14em]"
+          >
+            <a
+              href="https://open.spotify.com/artist/1N3I8swNljC6MYZBbGiAvt?si=ygTFFyjfQzC9D2XjznyFQA"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-butterscotch transition-colors"
+              >Spotify</a
+            >
+            <a
+              href="https://instagram.com/spoor.wav"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-butterscotch transition-colors"
+              >Instagram</a
+            >
+            <a
+              href="https://tiktok.com/@spoor.wav"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-butterscotch transition-colors"
+              >TikTok</a
+            >
+          </div>
+        </div>
+
+        <div
+          class="mt-8 zine-rule-light pt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <button
+            id="trainJokeBtn"
+            type="button"
+            class="text-left font-mono text-[11px] text-paperLight/70 hover:text-butterscotch transition-colors"
+          >
+            <span id="trainJokeText"
+              >“And no, the name has nothing to do with trains. It just looked
+              cute, okay?”</span
+            >
+            <span class="ml-2 underline decoration-dotted text-butterscotch/80"
+              >[klik lagi]</span
+            >
+          </button>
+          <span
+            class="font-mono text-[10px] uppercase tracking-[0.14em] text-paperLight/45"
+          >
+            Rebel Graffiti Zine · Press “C” for Chaos Mode
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SLIDE-OVER MEMBER BIO DRAWER -->
+    <div
+      id="memberDrawerOverlay"
+      class="fixed inset-0 z-50 hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerMemberName"
+    >
+      <div
+        id="drawerBackdrop"
+        class="drawer-backdrop absolute inset-0 bg-black/70 backdrop-blur-[2px] opacity-0"
+      ></div>
+      <aside
+        id="drawerPanel"
+        class="drawer-panel absolute right-0 top-0 flex h-full w-full max-w-md translate-x-full flex-col border-l border-slateInk/20 bg-paperLight text-slateInk shadow-2xl"
+      >
+        <div
+          class="flex items-center justify-between border-b border-dashed border-slateInk/25 px-6 py-4"
+        >
+          <span
+            id="drawerIndex"
+            class="font-mono text-[11px] uppercase tracking-[0.18em] text-slateDeep/70"
+            >FRAME 01A / 05</span
+          >
+          <button
+            id="closeDrawerBtn"
+            type="button"
+            aria-label="Tutup profil personel"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slateInk/20 text-slateInk hover:bg-khaki transition-colors"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="custom-scroll flex-1 overflow-y-auto px-6 py-6">
+          <div
+            id="drawerAccentBar"
+            class="mb-6 relative overflow-hidden rounded-sm border border-slateInk/25 aspect-[4/5] w-full bg-slateInk"
+          >
+            <img
+              id="drawerPhoto"
+              src=""
+              alt="Foto personel SPOOR"
+              class="h-full w-full object-cover object-center"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-slateInk/90 via-slateInk/20 to-transparent"
+            ></div>
+            <div
+              class="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between gap-3"
+            >
+              <div>
+                <p
+                  id="drawerInstrument"
+                  class="font-mono text-[11px] uppercase tracking-[0.16em] text-butterscotch"
+                >
+                  GUITAR
+                </p>
+                <h3
+                  id="drawerMemberName"
+                  class="mt-0.5 font-display text-3xl font-bold text-paperLight"
+                >
+                  Vito Rakatama
+                </h3>
+              </div>
+              <span
+                id="drawerMonogram"
+                class="font-display text-4xl font-bold text-paperLight/35 select-none"
+                >VR</span
+              >
+            </div>
+          </div>
+
+          <p
+            class="font-mono text-[10px] uppercase tracking-[0.16em] text-signalRed font-semibold mb-2"
+          >
+            Role / Archetype
+          </p>
+          <p
+            id="drawerRoleTag"
+            class="text-sm font-semibold text-slateInk mb-5"
+          ></p>
+
+          <p
+            class="font-mono text-[10px] uppercase tracking-[0.16em] text-slateDeep/70 mb-2"
+          >
+            Dari Biografi Resmi Spotify
+          </p>
+          <blockquote
+            id="drawerBio"
+            class="border-l-2 border-butterscotch pl-4 text-sm sm:text-base leading-relaxed text-slateDeep italic"
+          ></blockquote>
+
+          <div class="mt-6 flex flex-wrap items-center gap-2.5">
+            <button
+              id="drawerVoiceBtn"
+              type="button"
+              class="hidden inline-flex items-center gap-2 rounded-full bg-butterscotch px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slateInk hover:bg-butterscotch/90 transition-colors"
+            >
+              <span>🔊</span>
+              <span id="drawerVoiceLabel">Putar Suara Vito ("Halo!")</span>
+            </button>
+            <button
+              id="drawerPlayPedalBtn"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-full bg-signalRed px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-paperLight hover:bg-signalRedDark transition-colors"
+            >
+              ⚡ Uji Suara Pedal
+            </button>
+          </div>
+
+          <div
+            class="mt-6 rounded border border-dashed border-slateInk/25 bg-paper p-4"
+          >
+            <p
+              class="font-mono text-[10px] uppercase tracking-[0.14em] text-slateDeep/70 mb-1.5"
+            >
+              35mm Fisheye Session · Jakarta
+            </p>
+            <p class="text-xs text-slateDeep/80 leading-relaxed">
+              Gunakan tombol panah kiri/kanan pada keyboard atau tombol di bawah
+              untuk berpindah ke frame personel lainnya.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center justify-between border-t border-dashed border-slateInk/25 px-6 py-4 bg-paper/70"
+        >
+          <button
+            id="prevMemberBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full border border-slateInk/25 bg-paperLight px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-slateInk hover:bg-khaki transition-colors"
+          >
+            ← Sebelumnya
+          </button>
+          <button
+            id="nextMemberBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 rounded-full bg-slateInk px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight hover:bg-slateDeep transition-colors"
+          >
+            Berikutnya →
+          </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SLIDE-OVER MERCH PRE-ORDER BAG DRAWER -->
+    <div
+      id="bagDrawerOverlay"
+      class="fixed inset-0 z-50 hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bagDrawerTitle"
+    >
+      <div
+        id="bagBackdrop"
+        class="drawer-backdrop absolute inset-0 bg-black/70 backdrop-blur-[2px] opacity-0"
+      ></div>
+      <aside
+        id="bagPanel"
+        class="drawer-panel absolute right-0 top-0 flex h-full w-full max-w-md translate-x-full flex-col border-l border-paperLight/15 bg-[#15191F] text-paperLight shadow-2xl"
+      >
+        <div
+          class="flex items-center justify-between border-b border-dashed border-paperLight/20 px-6 py-4"
+        >
+          <div>
+            <p
+              class="font-mono text-[10px] uppercase tracking-[0.16em] text-butterscotch"
+            >
+              DROP 01 · MOCKUP
+            </p>
+            <h3 id="bagDrawerTitle" class="font-display text-xl font-bold">
+              Tas Pre-Order
+            </h3>
+          </div>
+          <button
+            id="closeBagBtn"
+            type="button"
+            aria-label="Tutup tas pre-order"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-paperLight/20 text-paperLight hover:bg-paperLight/10 transition-colors"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div
+          id="bagItemsList"
+          class="custom-scroll flex-1 overflow-y-auto px-6 py-5 space-y-4"
+        ></div>
+
+        <div
+          class="border-t border-dashed border-paperLight/20 px-6 py-5 bg-[#101318] space-y-4"
+        >
+          <div class="flex items-baseline justify-between">
+            <span
+              class="font-mono text-xs uppercase tracking-[0.12em] text-paperLight/70"
+              >Estimasi Total</span
+            >
+            <span
+              id="bagTotalPrice"
+              class="font-display text-2xl font-bold text-butterscotch"
+              >Rp 0</span
+            >
+          </div>
+          <p class="text-[11px] text-paperLight/55 leading-relaxed">
+            Harga &amp; desain merupakan konsep mockup <em>pre-order</em>. Klik
+            tombol di bawah untuk menyalin draft pesanan ke DM
+            <code>@spoor.wav</code>.
+          </p>
+          <div class="flex gap-2">
+            <button
+              id="copyOrderBtn"
+              type="button"
+              class="flex-1 rounded-full bg-signalRed px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-paperLight hover:bg-signalRedDark transition-colors"
+            >
+              Salin Draft Pre-Order
+            </button>
+            <button
+              id="clearBagBtn"
+              type="button"
+              class="rounded-full border border-paperLight/25 px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight/75 hover:text-signalRed transition-colors"
+            >
+              Kosongkan
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- GALLERY FULLSCREEN LIGHTBOX MODAL -->
+    <div
+      id="lightboxOverlay"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxCaption"
+    >
+      <div
+        id="lightboxBackdrop"
+        class="absolute inset-0 bg-black/85 backdrop-blur-sm"
+      ></div>
+      <div
+        class="relative z-10 flex w-full max-w-4xl flex-col rounded-md border border-paperLight/20 bg-[#14181E] p-3 sm:p-4 shadow-2xl"
+      >
+        <div class="mb-3 flex items-center justify-between gap-4 px-1">
+          <span
+            id="lightboxMeta"
+            class="font-mono text-[11px] uppercase tracking-[0.16em] text-butterscotch"
+            >01 / 09 · FULL BAND</span
+          >
+          <button
+            id="closeLightboxBtn"
+            type="button"
+            aria-label="Tutup lightbox galeri"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-paperLight/25 text-paperLight hover:bg-paperLight/10 transition-colors"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+        <div
+          class="relative flex items-center justify-center overflow-hidden rounded bg-black/60 max-h-[68vh]"
+        >
+          <img
+            id="lightboxImg"
+            src=""
+            alt="Foto galeri SPOOR"
+            class="max-h-[68vh] w-auto max-w-full object-contain"
+          />
+        </div>
+        <div
+          class="mt-3 flex flex-wrap items-center justify-between gap-3 px-1"
+        >
+          <p
+            id="lightboxCaption"
+            class="text-sm font-medium text-paperLight"
+          ></p>
+          <div class="flex items-center gap-2">
+            <button
+              id="prevLightboxBtn"
+              type="button"
+              class="rounded-full border border-paperLight/25 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight hover:bg-paperLight/10 transition-colors"
+            >
+              ← Prev
+            </button>
+            <button
+              id="nextLightboxBtn"
+              type="button"
+              class="rounded-full bg-butterscotch px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-slateInk hover:bg-butterscotch/90 transition-colors"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRESS KIT CHECKLIST MODAL -->
+    <div
+      id="pressModalOverlay"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pressModalTitle"
+    >
+      <div
+        id="pressBackdrop"
+        class="absolute inset-0 bg-black/75 backdrop-blur-[2px]"
+      ></div>
+      <div
+        class="relative z-10 w-full max-w-lg rounded-md border border-slateInk/25 bg-paperLight text-slateInk p-6 shadow-2xl"
+      >
+        <div
+          class="flex items-start justify-between gap-4 border-b border-dashed border-slateInk/20 pb-3.5"
+        >
+          <div>
+            <p
+              class="font-mono text-[10px] uppercase tracking-[0.16em] text-signalRed"
+            >
+              Electronic Press Kit
+            </p>
+            <h3
+              id="pressModalTitle"
+              class="font-display text-2xl font-bold text-slateInk"
+            >
+              Checklist Aset Media
+            </h3>
+          </div>
+          <button
+            id="closePressModalBtn"
+            type="button"
+            aria-label="Tutup modal EPK"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slateInk/20 hover:bg-khaki transition-colors"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <ul class="mt-4 space-y-3 text-sm text-slateDeep">
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-moss/15 font-mono text-[10px] font-bold text-moss"
+              >✓</span
+            >
+            <span
+              ><strong>Bio Resmi &amp; Profil:</strong> Tersedia di bagian
+              manifesto dan drawer personel (dari Spotify SPOOR).</span
+            >
+          </li>
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-moss/15 font-mono text-[10px] font-bold text-moss"
+              >✓</span
+            >
+            <span
+              ><strong>Tautan Streaming &amp; Sosmed:</strong> Spotify (<em
+                >Smoking Kills</em
+              >), Instagram <code>@spoor.wav</code>, TikTok
+              <code>@spoor.wav</code>.</span
+            >
+          </li>
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-moss/15 font-mono text-[10px] font-bold text-moss"
+              >✓</span
+            >
+            <span
+              ><strong>Foto Band &amp; Personel:</strong> Foto grup fisheye
+              &amp; 5 foto aksi personel sudah terpasang di halaman ini.</span
+            >
+          </li>
+          <li class="flex items-start gap-3">
+            <span
+              class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-moss/15 font-mono text-[10px] font-bold text-moss"
+              >✓</span
+            >
+            <span
+              ><strong>Logo Resmi PNG Transparan:</strong> Logo utama &amp;
+              varian garis kuning sudah terpasang rapi di halaman ini.</span
+            >
+          </li>
+        </ul>
+
+        <div class="mt-6 flex justify-end gap-2">
+          <button
+            id="copyBioBtn"
+            type="button"
+            class="rounded-full border border-slateInk/25 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-slateInk hover:bg-khaki transition-colors"
+          >
+            Salin Bio Pendek
+          </button>
+          <button
+            id="dismissPressBtn"
+            type="button"
+            class="rounded-full bg-slateInk px-5 py-2 font-mono text-[11px] uppercase tracking-[0.12em] text-paperLight hover:bg-slateDeep transition-colors"
+          >
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="toast-exit fixed bottom-5 left-1/2 z-[70] rounded-full border border-butterscotch/40 bg-[#12161B] px-5 py-2.5 font-mono text-xs text-paperLight shadow-xl transition-all duration-200"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <!-- include live.js -->
+    <!-- include archive.js -->
+    <!-- include app.js -->
+    <!-- include record.css -->
+    <!-- include record.js -->
+    <!-- include swipe.css -->
+    <!-- include swipe.js -->
+  </body>
+</html>

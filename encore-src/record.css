@@ -1,0 +1,79 @@
+#vinylStage {
+  padding-right: 30%;
+  max-width: 520px;
+  isolation: isolate;
+}
+#vinylStage .vinyl-disc {
+  top: 4%;
+  bottom: auto;
+  right: 19%;
+  width: 65%;
+  aspect-ratio: 1;
+  transform: translateX(8%);
+  cursor: pointer;
+  box-shadow:
+    0 12px 32px #0009,
+    inset 0 0 0 2px #383838;
+}
+#vinylStage.vinyl-out .vinyl-disc,
+#vinylStage:hover .vinyl-disc {
+  transform: translateX(28%);
+}
+#vinylStage .vinyl-inner-spin {
+  animation: spinVinyl 1.8s linear infinite paused;
+}
+#vinylStage.vinyl-spinning .vinyl-inner-spin {
+  animation-play-state: running;
+}
+#vinylStage .vinyl-inner-spin:after {
+  content: "";
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 2%,
+    #ffffff32 9%,
+    transparent 16%,
+    transparent 52%,
+    #ffffff24 59%,
+    transparent 66%
+  );
+}
+#vinylStage .vinyl-inner-spin > div:nth-child(2) {
+  width: 41%;
+  height: 41%;
+}
+#vinylSleeve > div:last-child {
+  letter-spacing: 0.02em;
+}
+#toggleVinylBtn {
+  width: 100%;
+  font-size: 14px;
+  min-height: 44px;
+  background: #f2b64f;
+  color: #16191c;
+  border-radius: 3px;
+  letter-spacing: 0;
+}
+#recordStatus {
+  font: 500 13px "IBM Plex Mono";
+  color: #f4c476;
+  line-height: 1.55;
+}
+#spotifySlot {
+  min-height: 152px;
+}
+#spotifySlot iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+}
+@media (max-width: 500px) {
+  #vinylSleeve > div:last-child span {
+    display: none;
+  }
+  #vinylStage .vinyl-inner-spin span:last-of-type {
+    display: none;
+  }
+}
