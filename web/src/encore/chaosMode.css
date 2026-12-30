@@ -1,0 +1,192 @@
+/* Keep the same stage dimensions in both modes; reserve motion for the artwork. */
+#spread > div:first-child > p:first-of-type {text-wrap:balance}
+body.chaos-mode #spread .stageLink {color:#fff5df;border-top-color:#ffffff59}
+body.chaos-mode #cover .stageLink span {color:#ffd17c}
+body.chaos-mode header nav {color:#f5f2ea}
+#studio :is([class~="text-[9px]"], [class~="text-[10px]"]) {font-size:11px;line-height:1.45}
+#studio :is([class~="text-paperLight/45"], [class~="text-paperLight/50"], [class~="text-paperLight/60"]) {color:#c3c8d0}
+#chaosModeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  width: 124px;
+  border-radius: 100px;
+  border: 1px solid #ffffff40;
+  background: #1a1e25;
+  color: #f2efe9;
+  font:
+    600 11px/1 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    color 0.18s;
+}
+#chaosModeBtn:hover {
+  border-color: #ffc158;
+}
+#chaosModeBtn[aria-pressed="true"] {
+  background: #ffbe4a;
+  color: #16191d;
+  border-color: #ffbe4a;
+}
+.chaos-meter {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 18px;
+  color: #ffc158;
+}
+.chaos-meter i {
+  display: block;
+  width: 2px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 1px;
+  transition: height 0.22s ease;
+}
+.chaos-meter i:nth-child(even) {
+  height: 10px;
+}
+.chaos-meter i:nth-child(3) {
+  height: 6px;
+}
+[aria-pressed="true"] .chaos-meter {
+  color: inherit;
+}
+[aria-pressed="true"] .chaos-meter i:nth-child(2) {
+  height: 16px;
+}
+[aria-pressed="true"] .chaos-meter i:nth-child(4) {
+  height: 13px;
+}
+[aria-pressed="true"] .chaos-meter i:nth-child(5) {
+  height: 8px;
+}
+body.chaos-mode .graffiti-bg-layer img {
+  filter: contrast(1.12) saturate(1.2) brightness(0.78);
+  transform: scale(1.045);
+}
+body.chaos-mode .graffiti-scrim {
+  background:
+    radial-gradient(ellipse at 88% 25%, #be361836, transparent 50%),
+    linear-gradient(
+      108deg,
+      #0b0c12ef 7%,
+      #131622cf 42%,
+      #14111985 85%,
+      #0d0c15ba
+    );
+}
+body.chaos-mode #spoor3dLayer {
+  mask-image: linear-gradient(100deg, #0003 8%, #0006 45%, #000 89%);
+}
+body.chaos-mode header {
+  background: #16151afc;
+  border-bottom-color: #ffbe4a69;
+}
+body.chaos-mode #cover > div:first-child {
+  border-color: #ffbe4a70;
+  color: #ffcd72;
+}
+body.chaos-mode #spread em {
+  color: #ffc254;
+  text-shadow: 2px 2px #8a261a;
+}
+body.chaos-mode #stickerBoard {
+  box-shadow:
+    5px 5px 0 #b82d26,
+    9px 9px 0 #ffbe4a,
+    0 20px 48px #0009;
+}
+body.chaos-mode #soundcheck {
+  border-color: #ffbe4a73;
+}
+body.chaos-mode .grain-overlay {
+  opacity: 0.035;
+}
+body.chaos-mode #spread > div:first-child > p + p {
+  color: #fff6eb;
+}
+#cover #heroMainLogo {
+  aspect-ratio: 900 / 328;
+  object-fit: contain;
+  object-position: left center;
+}
+@media (max-width: 639px) {
+  #chaosModeBtn {
+    width: 96px;
+    font-size: 10px;
+    letter-spacing: 0;
+    gap: 5px;
+  }
+  #navPlayBtn {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  #navPlayBtn span {
+    display: none;
+  }
+  #mobileMenuToggle {
+    width: 44px;
+  }
+  #mobileMenuToggle,
+  #navPlayBtn,
+  #openBagBtn,
+  #chaosModeBtn {
+    flex-shrink: 0;
+  }
+  header > div:first-child {
+    padding-inline: 10px;
+  }
+  header > div:first-child > div {
+    gap: 5px;
+  }
+  header > div:first-child > a[data-route="home"] {
+    gap: 5px;
+  }
+  body.chaos-mode .graffiti-scrim {
+    background: linear-gradient(130deg, #0d0e16eb, #191721b8 62%, #381715ab);
+  }
+  body.chaos-mode #spoor3dLayer {
+    opacity: 0.38;
+    mask-image: linear-gradient(115deg, #0003, #000);
+  }
+  body.chaos-mode #stickerBoard {
+    box-shadow:
+      3px 3px #b82d26,
+      6px 6px #ffbe4a;
+  }
+}
+@media (max-width: 379px) {
+  header > div:first-child > a[data-route="home"] span:last-child {
+    font-size: 0;
+  }
+  header > div:first-child > a[data-route="home"] span:last-child::after {
+    content: "JKT";
+    font-size: 11px;
+  }
+  header > div:first-child > a[data-route="home"] {
+    min-height: 44px;
+  }
+  #chaosModeBtn {
+    width: 88px;
+  }
+  #openBagBtn {
+    gap: 3px;
+    padding-inline: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.chaos-mode .graffiti-bg-layer img {
+    transform: none;
+  }
+  .tilt-3d-card {
+    transform: none !important;
+  }
+}

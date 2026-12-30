@@ -1,0 +1,666 @@
+:root {
+  --paper-light: #f2efe9;
+  --slate-ink: #161a20;
+  --signal-red: #d1342c;
+  --butterscotch: #e2a33e;
+  --cobalt: #2b6cb0;
+}
+
+body {
+  background-color: #111418;
+  color: var(--paper-light);
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Fixed Rebel Neo-Expressionist Graffiti Canvas Background */
+.graffiti-bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.graffiti-bg-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: contrast(1.08) saturate(1.12) brightness(0.68);
+  transform: scale(1.03);
+  transition:
+    filter 350ms ease,
+    transform 450ms ease;
+}
+.graffiti-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 18% 20%,
+      rgba(209, 52, 44, 0.14),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 82% 72%,
+      rgba(43, 108, 176, 0.16),
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(14, 17, 21, 0.72) 0%,
+      rgba(14, 17, 21, 0.62) 50%,
+      rgba(12, 15, 19, 0.84) 100%
+    );
+  transition: background 350ms ease;
+}
+
+/* Subtle analog zine grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: radial-gradient(#f2efe9 0.75px, transparent 0.75px);
+  background-size: 4px 4px;
+}
+
+/* Chaos palette and controls: chaosMode.css */
+
+/* Glassy rebel zine panel surfaces */
+.rebel-panel {
+  background: rgba(20, 24, 30, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(242, 239, 233, 0.16);
+}
+
+/* Tactile dashed editorial dividers */
+.zine-rule-light {
+  border-top: 1px dashed rgba(242, 239, 233, 0.24);
+}
+
+/* 35mm Film Sprocket Strip */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 14px,
+    rgba(242, 239, 233, 0.2) 14px,
+    rgba(242, 239, 233, 0.2) 26px,
+    transparent 26px,
+    transparent 40px
+  );
+  height: 12px;
+}
+
+/* Contact sheet cards */
+.polaroid-card {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease;
+}
+.polaroid-card:hover {
+  transform: translateY(-7px) rotate(0deg) !important;
+  box-shadow: 0 22px 38px -14px rgba(0, 0, 0, 0.65);
+}
+
+/* Red grease-pencil circle accent on hover */
+.grease-ring {
+  opacity: 0;
+  transform: scale(0.88) rotate(-8deg);
+  transition:
+    opacity 220ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.polaroid-card:hover .grease-ring {
+  opacity: 1;
+  transform: scale(1) rotate(-3deg);
+}
+
+/* Vinyl Sleeve & Spinning Record */
+.vinyl-stage {
+  perspective: 1100px;
+}
+.vinyl-sleeve-card {
+  transform-style: preserve-3d;
+  transition: transform 240ms ease-out;
+}
+.vinyl-disc {
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: repeating-radial-gradient(
+    circle at center,
+    #121417 0px,
+    #121417 3px,
+    #1c2026 3.6px,
+    #121417 5px
+  );
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+.vinyl-stage:hover .vinyl-disc,
+.vinyl-stage.vinyl-out .vinyl-disc {
+  transform: translateX(34%) rotate(18deg);
+}
+@keyframes spinVinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.vinyl-spinning .vinyl-inner-spin {
+  animation: spinVinyl 3.4s linear infinite;
+}
+
+/* Stompbox Pedal Feel */
+.stomp-pedal {
+  transition:
+    transform 110ms ease,
+    box-shadow 140ms ease;
+  box-shadow:
+    0 6px 0 #090b0d,
+    0 12px 24px rgba(0, 0, 0, 0.35);
+}
+.stomp-pedal:active,
+.stomp-pedal.pedal-active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #090b0d,
+    0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.pedal-led {
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease;
+}
+.pedal-active .pedal-led {
+  background-color: #ff453a;
+  box-shadow:
+    0 0 12px #ff453a,
+    0 0 4px #ff8a80;
+}
+
+/* Draggable Stickers */
+.zine-sticker {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: box-shadow 180ms ease;
+}
+.zine-sticker:active {
+  cursor: grabbing;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+  z-index: 35 !important;
+}
+
+/* Slide-over drawer transitions */
+.drawer-backdrop {
+  transition: opacity 260ms ease;
+}
+.drawer-panel {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Clean scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(242, 239, 233, 0.25);
+  border-radius: 999px;
+}
+
+/* Animated toast */
+.toast-enter {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+.toast-exit {
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .polaroid-tilt {
+    transform: rotate(0deg) !important;
+  }
+  .vinyl-stage:hover .vinyl-disc,
+  .vinyl-stage.vinyl-out .vinyl-disc {
+    transform: translateX(18%) rotate(12deg);
+  }
+}
+
+/* === 3D WEBGL ATMOSPHERE + MULTI-LAYER 3D DEPTH SYSTEM === */
+#spoor3dLayer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+  mix-blend-mode: screen;
+}
+#root > main,
+#root > footer {
+  position: relative;
+  z-index: 10;
+}
+.tilt-3d-card {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+  position: relative;
+}
+.tilt-3d-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(242, 239, 233, 0.22),
+    transparent 55%
+  );
+  z-index: 25;
+}
+.tilt-3d-card:hover::after {
+  opacity: 1;
+}
+.tilt-3d-card:hover {
+  box-shadow:
+    0 28px 50px -16px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(226, 163, 62, 0.16);
+}
+.stomp-pedal {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 10px 0 rgba(8, 10, 14, 0.85),
+    0 18px 28px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease;
+}
+.stomp-pedal:active,
+.stomp-pedal.pedal-active {
+  transform: translateY(5px) scale(0.985);
+  box-shadow:
+    0 4px 0 rgba(8, 10, 14, 0.9),
+    0 8px 16px rgba(226, 163, 62, 0.35);
+}
+.rg-highway-3d {
+  perspective: 760px;
+  overflow: hidden;
+}
+.rg-highway-3d canvas {
+  transform: rotateX(11deg) scale(1.04);
+  transform-origin: center bottom;
+}
+
+body:not(.chaos-mode) .graffiti-scrim {
+  background: linear-gradient(100deg, #0e1015ef, #0f1218a8);
+}
+#cover {
+  padding-top: clamp(20px, 3vw, 42px);
+  padding-bottom: 50px;
+}
+#cover > div:first-child {
+  color: #eee4d5;
+}
+#spread > div:first-child > p:first-of-type {
+  font: 700 clamp(32px, 3.3vw, 49px) / 1.02 "Space Grotesk";
+  letter-spacing: -0.05em;
+  max-width: 17ch;
+  margin-top: 12px;
+}
+#spread em {
+  color: #f3b444;
+  display: block;
+}
+#spread > div:first-child > p + p {
+  color: #eee8df;
+  max-width: 46ch;
+  font-size: 16px;
+}
+#spread > div:first-child > div.flex {
+  margin-top: 22px;
+  gap: 9px;
+}
+#spread > div:first-child > div.flex > * {
+  border-radius: 3px;
+  padding: 14px 16px;
+}
+#spread > div:first-child > div.flex > a[target] {
+  display: none;
+}
+.stageLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 14px "Space Grotesk";
+  border-top: 1px solid #ffffff50;
+  margin-top: 24px;
+  padding: 16px 0;
+}
+.stageLink span {
+  font: 600 11px "IBM Plex Mono";
+  color: #f2b144;
+}
+.stageLink:hover {
+  color: #ffc455;
+}
+#stickerBoard button {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 2px;
+  font: 600 11px "IBM Plex Mono";
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+#poster {
+  background: #15191f;
+  color: white;
+}
+#poster:hover {
+  background: #a82620;
+}
+#stickerBoard .zine-sticker {
+  white-space: nowrap;
+  touch-action: none;
+}
+header > div:first-child > div > *,
+#mobileMenuToggle,
+.mobile-nav-link {
+  min-height: 44px;
+}
+#mobileMenu {
+  max-height: 75svh;
+  overflow: auto;
+}
+#bagItemsList button {
+  min-width: 34px;
+  min-height: 40px;
+}
+:focus-visible {
+  outline: 3px solid #fac74a;
+  outline-offset: 3px;
+}
+@media (max-width: 1100px) {
+  header nav {
+    gap: 10px !important;
+    letter-spacing: 0 !important;
+  }
+}
+@media (max-width: 1023px) {
+  #spread {
+    max-width: 570px;
+    margin: auto;
+    gap: 22px;
+  }
+  #cover > div:first-child {
+    margin-bottom: 18px;
+    letter-spacing: 0.07em;
+    font-size: 10px;
+  }
+  #heroMainLogo {
+    max-width: 290px;
+  }
+  #cover > div:first-child span + span {
+    display: none;
+  }
+  #spread > div:first-child > p + p {
+    font-size: 14px;
+  }
+  .stageLink {
+    margin-top: 14px;
+    padding: 12px 0;
+  }
+  #cover {
+    padding-inline: 18px;
+  }
+  #spread > div:first-child > div.flex > * {
+    font-size: 11px;
+    padding: 14px 11px;
+  }
+}
+@media (max-width: 480px) {
+  header > div:first-child {
+    padding: 8px 10px;
+  }
+  header > div:first-child > div {
+    gap: 5px;
+  }
+  #navPlayBtn,
+  #openBagBtn {
+    padding-inline: 8px;
+  }
+  header a[data-route="home"] span {
+    letter-spacing: 0;
+  }
+  #heroMainLogo {
+    width: 65vw;
+  }
+  #spread > div:first-child > div.flex {
+    margin-top: 14px;
+  }
+  #spread > div:first-child > div.flex > * {
+    letter-spacing: 0;
+  }
+  #stickerBoard button {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+  #bagItemsList {
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #spoor3dLayer {
+    display: none;
+  }
+}
+
+body:not(.chaos-mode) :is(.grain-overlay, #spoor3dLayer),
+#cover #spread > div:first-child > div:first-child {
+  display: none;
+}
+body:not(.chaos-mode) .graffiti-scrim {
+  background: linear-gradient(
+    105deg,
+    rgba(13, 15, 18, 0.97),
+    rgba(14, 16, 19, 0.69)
+  );
+}
+body:not(.chaos-mode) .animate-pulse,
+body:not(.chaos-mode) .animate-ping {
+  animation: none;
+}
+header nav {
+  font-size: 12px !important;
+  letter-spacing: 0.05em !important;
+}
+#cover #spread #heroMainLogo {
+  max-width: 345px;
+}
+#cover #spread > div:first-child > div.flex > a[data-route] {
+  background: none;
+  color: #f3c170;
+  border-bottom: 1px solid;
+  border-radius: 0;
+  padding: 7px;
+}
+#cover #spread > div:first-child > div.flex {
+  gap: 19px;
+}
+#cover #spread > div:first-child > div.flex > button {
+  font: 700 15px "Space Grotesk";
+  letter-spacing: 0;
+  text-transform: none;
+  background: #c23229;
+}
+#cover .stageLink {
+  max-width: 360px;
+  justify-content: space-between;
+}
+#cover #stickerBoard button:not(#poster) {
+  background: transparent;
+  color: #14171a;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#page-home section:not(#cover) {
+  padding-block: clamp(46px, 5vw, 74px);
+}
+#page-home #soundcheck {
+  background: #1b2026;
+  border-block: 1px solid #ffffff25;
+}
+#soundcheck > div > div:first-child {
+  margin-bottom: 0;
+  align-items: start;
+}
+#studio {
+  margin-top: 32px;
+}
+#stageToggle,
+#loadPlayer {
+  background: #edb04f;
+  color: #13151a;
+  padding: 14px 22px;
+  font: 700 16px "Space Grotesk";
+  border-radius: 3px;
+}
+#loadPlayer {
+  width: 100%;
+}
+#loadPlayer:hover,
+#stageToggle:hover {
+  background: #ffca73;
+}
+#bookingPaper {
+  background: #242931;
+  box-shadow: none;
+  color: #f2efe9;
+}
+#bookingPaper :is(h3, label, span, p:not(.text-signalRed)) {
+  color: #eee9de;
+}
+#bookingPaper :is(textarea, input, select) {
+  background: #13171d;
+  color: #fff;
+  border: 1px solid #ffffff52;
+}
+#page-home :is(#booking, #personel, #komunitas, #manifesto) p.text-xs {
+  font-size: 14px;
+  line-height: 1.55;
+}
+#personel .polaroid-card {
+  justify-content: start;
+  transform: none;
+}
+#personel .polaroid-card h3 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #cover #spread #heroMainLogo {
+    width: 55vw;
+  }
+  #cover #spread > div:first-child > div.flex {
+    gap: 12px;
+  }
+  #cover #spread > div:first-child > div.flex > button {
+    font-size: 13px;
+  }
+  #cover #spread > div:first-child > p + p {
+    font-size: 15px;
+  }
+  #cover > div:first-child {
+    margin-bottom: 12px;
+  }
+  #membersGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #membersGrid button {
+    padding: 6px;
+    min-width: 0;
+  }
+  #membersGrid h3 {
+    font-size: 16px;
+  }
+  #membersGrid p,
+  #membersGrid button > div > div:first-child > div:last-child {
+    display: none;
+  }
+  #membersGrid button > div:last-child:after {
+    content: attr(aria-description);
+    font-size: 12px;
+    color: #333;
+  }
+  #personel > div:nth-child(2) {
+    padding: 10px;
+  }
+  #cover #spread {
+    gap: 20px;
+  }
+}
+
+#bookingPaper {
+  color-scheme: dark;
+}
+#bookingPaper label {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin-bottom: 7px;
+}
+#bookingPaper :is(input, textarea, select) {
+  font-size: 16px;
+  min-height: 46px;
+  border-color: #838891;
+}
+#bookingPaper :is(textarea, input)::placeholder {
+  color: #bbc1c9;
+}
+#bookingPaper button[type="submit"] {
+  font: 700 16px "Space Grotesk";
+  text-transform: none;
+  letter-spacing: 0;
+  min-height: 48px;
+  border-radius: 3px;
+}
+#bookingPaper #bookingError {
+  color: #ff948c;
+}
+@media (min-width: 1100px) {
+  header nav {
+    font-size: 13px !important;
+  }
+  #spread > div:first-child > p:first-of-type {
+    font-size: 54px;
+  }
+  #spread > div:last-child {
+    max-width: 490px;
+    justify-self: end;
+  }
+  #cover #spread > div:first-child > div.flex > button {
+    font-size: 17px;
+    padding: 16px 22px;
+  }
+}

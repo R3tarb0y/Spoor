@@ -1407,52 +1407,92 @@
     copyText(shortBio, "Bio pendek SPOOR disalin!");
   });
 
-  // Booking draft generator
+  // Booking: keep a copyable DM if delivery cannot be confirmed.
   const bookingForm = document.getElementById("bookingForm");
-  const bookingError = document.getElementById("bookingError");
+  const send = document.getElementById("sendBooking");
+  const reset = document.getElementById("resetBookingBtn");
+  const error = document.getElementById("bookingError");
+  const success = document.getElementById("bookingSuccess");
   const draftBox = document.getElementById("bookingDraftBox");
-  const draftText = document.getElementById("bookingDraftText");
-
-  bookingForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("bookName").value.trim();
-    const type = document.getElementById("bookType").value;
-    const dateVal = document.getElementById("bookDate").value;
-    const loc = document.getElementById("bookLocation").value.trim();
-    const note = document.getElementById("bookNote").value.trim();
-
-    if (!name || !loc) {
-      bookingError.textContent =
-        "Mohon isi Nama / Komunitas dan Lokasi terlebih dahulu.";
-      bookingError.classList.remove("hidden");
+  const draft = document.getElementById("bookingDraftText");
+  const fields = {
+    name: "Name",
+    email: "Email",
+    kind: "Type",
+    date: "Date",
+    location: "Location",
+    note: "Note",
+    website: "Website",
+  };
+  function clearBookingStatus() {
+    [error, success, draftBox].forEach((el) => el.classList.add("hidden"));
+    draft.textContent = "";
+    send.disabled = false;
+  }
+  bookingForm.addEventListener("input", clearBookingStatus);
+  reset.onclick = () => {
+    bookingForm.reset();
+    clearBookingStatus();
+  };
+  document.getElementById("copyDraftBtn").onclick = () =>
+    copyText(draft.textContent, "Teks disalin.");
+  bookingForm.onsubmit = async (event) => {
+    event.preventDefault();
+    if (send.disabled || !bookingForm.reportValidity()) return;
+    clearBookingStatus();
+    const data = Object.fromEntries(
+      Object.entries(fields).map(([key, id]) => [
+        key,
+        document.getElementById("book" + id).value.trim(),
+      ]),
+    );
+    if (
+      !data.name ||
+      !data.location ||
+      !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)
+    ) {
+      error.textContent = "Periksa nama, lokasi, dan alamat email.";
+      error.classList.remove("hidden");
       return;
     }
-    bookingError.classList.add("hidden");
-
-    const message = [
-      "Halo SPOOR (@spoor.wav),",
-      "",
-      `Saya ${name}, ingin mengajak diskusi untuk ${type}.`,
-      `• Perkiraan tanggal: ${dateVal || "Belum ditentukan / fleksibel"}`,
-      `• Lokasi / venue: ${loc}`,
-      `• Catatan: ${note || "Detail tambahan menyusul."}`,
-      "",
-      "Ditunggu kabarnya ya. Terima kasih!",
-    ].join("\n");
-
-    draftText.textContent = message;
-    draftBox.classList.remove("hidden");
-    showToast("Draft pesan booking siap disalin!");
-  });
-
-  document.getElementById("copyDraftBtn").addEventListener("click", () => {
-    copyText(draftText.textContent, "Draft pesan booking berhasil disalin!");
-  });
-  document.getElementById("resetBookingBtn").addEventListener("click", () => {
-    bookingForm.reset();
-    bookingError.classList.add("hidden");
-    draftBox.classList.add("hidden");
-  });
+    const controls = [...bookingForm.elements];
+    controls.forEach((el) => (el.disabled = true));
+    send.textContent = "Mengirim…";
+    let notice =
+      "Pengiriman belum terkonfirmasi. Salin pesan untuk DM ke @spoor.wav.";
+    try {
+      if (location.protocol === "file:") throw Error();
+      const response = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(18000),
+      });
+      if (response.status === 429)
+        notice = "Terlalu banyak permintaan. Tunggu 10 menit atau gunakan DM.";
+      if (response.status === 400)
+        notice = "Periksa kembali alamat email dan detail acara.";
+      if (response.status !== 202 || (await response.json()).accepted !== true)
+        throw Error();
+      success.classList.remove("hidden");
+    } catch {
+      error.textContent = notice;
+      error.classList.remove("hidden");
+      draft.textContent = [
+        `Halo SPOOR, saya ${data.name}.`,
+        data.kind,
+        `Tanggal: ${data.date || "Fleksibel"}`,
+        `Lokasi: ${data.location}`,
+        `Email: ${data.email}`,
+        data.note,
+      ].join("\n");
+      draftBox.classList.remove("hidden");
+    } finally {
+      controls.forEach((el) => (el.disabled = false));
+      send.disabled = !success.classList.contains("hidden");
+      send.textContent = "Kirim ke SPOOR";
+    }
+  };
 
   // Footer easter egg
   document.getElementById("trainJokeBtn").addEventListener("click", () => {

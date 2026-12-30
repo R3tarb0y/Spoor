@@ -1,0 +1,32 @@
+#lightboxImg {
+  touch-action: pan-y pinch-zoom;
+}
+#lightboxOverlay > .relative {
+  max-height: 94dvh;
+  overflow-y: auto;
+}
+#lightboxOverlay > .relative > :last-child {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+#lightboxCaption + div {
+  justify-content: space-between;
+}
+#lightboxOverlay :is(#prevLightboxBtn, #nextLightboxBtn) {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  background: #14181e;
+  color: #ffc368;
+  border: 1px solid #ffc368;
+}
+#lightboxOverlay #nextLightboxBtn {
+  background: #ffc368;
+  color: #14181e;
+}
+#lightboxOverlay button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}

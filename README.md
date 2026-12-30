@@ -1,11 +1,36 @@
-# SPOOR — Encore
+# SPOOR — Organized Chaos
 
-Buka `encore.html` langsung atau jalankan `python -m http.server 8793 --bind 127.0.0.1` lalu buka http://127.0.0.1:8793/encore.html. Spotify butuh internet. Foto tidak perlu diunduh terpisah.
+Website interaktif band alternative rock SPOOR dari Jakarta. Dengarkan **Smoking Kills** dengan vinyl yang mengikuti pemutar Spotify, buat poster, atau buka panggung **Crawling Back Home** untuk bermain dengan pedal dan stem audio.
 
-## Sumber
-Edit `encore-src/index.html` (templat, bukan halaman jadi), `site.css` dan `app.js`. `live.js` memuat daftar konser, urutan foto, dan pita merah; `live.css` mengatur tampilannya. `archive.js` untuk arsip; `record.*` untuk Spotify; `swipe.*` untuk navigasi sentuh. `base.css` dan `three.min.js` adalah dependensi siap pakai.
+![Tampilan desktop SPOOR dengan Chaos Mode aktif](docs/chaos-mode.jpg)
 
-Jalankan `python encore.py` dari folder proyek setelah perubahan. Python 3, tanpa npm. Output `encore.html` akan ditimpa. Folder `assets/live` berisi salinan web tanpa metadata pribadi. Foto resolusi asli tidak disertakan. Bila perlu, `python prepare-photos.py PATH_ZIP_ASLI` dengan Pillow memproses ulang 12 foto ZIP ini dengan urutan nama tetap.
+## Mulai cepat
 
-## Uji
-Jalankan server seperti di atas. Perlu Playwright Python dan Chrome. Buat direktori dogfood-output/screenshots jika belum ada. Jalankan `python live-test.py`, `python gallery-check.py`, `python encore-test.py`, `python record-test.py encore.html` dan `python record-mobile.py encore.html`. Dua terakhir perlu akses Spotify.
+Gunakan Node.js 24, Python 3.13+, dan Chrome untuk pengujian browser. Dari direktori utama di Linux:
+
+```sh
+(cd web && npm ci --ignore-scripts && npm test && npm run build)
+python3 -m venv .venv
+.venv/bin/python -m pip install -r server/requirements.txt
+.venv/bin/gunicorn --bind 127.0.0.1:8794 --workers 2 --threads 3 'server.app:create_app()'
+```
+
+Buka **http://127.0.0.1:8794/**. Aktifkan **Chaos** lewat tombol di header atau tekan **C**. Pilihan tersimpan di browser. Efek 3D dimuat saat diperlukan dan menghormati preferensi pengurangan gerakan.
+
+## Isi repositori
+
+| Lokasi | Fungsi |
+| --- | --- |
+| `web/src/encore/` | Komponen React, tampilan zine, panggung audio, dan efek Three.js |
+| `server/` | Flask, penyajian aset, dan API booking |
+| `assets/live/` dan `encore-src/media/` | Foto konser, potret, font, logo, dan audio |
+| `web/tests/` dan `tests/` | Uji komponen, interaksi browser, serta perbandingan dengan Encore asli |
+| `encore.html` dan `encore.py` | Versi HTML mandiri untuk referensi dan pengujian, bukan aplikasi utama |
+
+## Sebelum rilis
+
+- Spotify perlu koneksi internet dan mungkin hanya menyediakan pratinjau. File audio panggung diproses di browser.
+- Tanpa konfigurasi SMTP, formulir booking menyediakan teks untuk DM. Wall dan Spoorter Pass hanya tersimpan lokal. Tas merchandise menghasilkan draf pesanan, bukan transaksi pembayaran.
+- Gunakan server Python untuk aplikasi lengkap. GitHub Pages sendiri tidak menjalankan API booking. Jangan memasukkan kredensial dalam Git atau variabel `VITE_*`.
+
+Lihat **[panduan operasi dan pengujian](RUNBOOK.md)** untuk Docker Compose, HTTPS, konfigurasi email, dan pemeriksaan sebelum rilis.
