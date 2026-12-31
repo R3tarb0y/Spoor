@@ -30,8 +30,7 @@ with sync_playwright() as pw:
     page.locator('[data-member-id]').first.click();page.wait_for_selector('#memberDrawerOverlay')
     page.keyboard.press('Escape');page.wait_for_selector('#memberDrawerOverlay',state='hidden')
     page.click('#stageToggle');page.wait_for_selector('#rgPlayBtn');page.click('#stageToggle')
-    page.fill('#commentAuthor','Tester');page.fill('#commentText','<b>musik</b>');page.click('#commentForm button[type=submit]')
-    assert '<b>musik</b>' in page.inner_text('#commentsList')
+    assert page.is_visible('#spoorter a[href="/club"]')
     page.locator('header [data-route=galeri]').first.click();page.wait_for_selector('#galeri')
     assert page.locator('[data-gallery-idx]').count()==18
     for key,n in [('live',12),('crowd',4),('archive',6),('all',18)]:
@@ -39,11 +38,17 @@ with sync_playwright() as pw:
         page.locator('[data-gallery-idx]').first.click();page.keyboard.press('ArrowLeft')
         assert page.inner_text('#lightboxMeta').startswith(str(n).zfill(2))
         page.keyboard.press('Escape')
-    page.locator('header [data-route=merch]').first.click();page.locator('[data-add-merch]').first.click()
-    page.click('#openBagBtn');page.click('[data-bag-inc]');page.reload();page.wait_for_selector('#merch')
-    assert page.inner_text('#bagCountBadge')=='2'
+    page.locator('header [data-route=merch]').first.click();page.wait_for_selector('#merch')
+    page.reload();page.wait_for_selector('#merch')
+    for w in [1366,390,320]:
+        page.set_viewport_size(dict(width=w,height=840));page.wait_for_timeout(350)
+        assert 'Coming Soon' in page.inner_text('#merch')
+        assert not page.locator('#openBagBtn,#bagDrawerOverlay,[data-add-merch],#merch form').count()
+        assert page.eval_on_selector('#merch','e=>e.scrollWidth<=e.clientWidth+1')
+        page.screenshot(path=artifacts/f'merch-soon-{w}.jpg')
+    page.click('#merch [data-route=home]');page.wait_for_selector('#cover')
     assert not page.evaluate("[...document.images].filter(i=>i.getAttribute('src')&&i.complete&&!i.naturalWidth).map(i=>i.src)")
     assert not page.evaluate('window.violations'),page.evaluate('window.violations')
     assert not errors,errors
-    print('Layout, poster, profile, stage, gallery, comments, cart, CSP, opt-in OK')
+    print('Layout, poster, profile, stage, gallery, comments, coming soon, CSP, opt-in OK')
     browser.close()

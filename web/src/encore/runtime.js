@@ -1,6 +1,6 @@
 import { setupChaos } from './chaosControl.js';
-import {MEMBERS,MERCH_ITEMS} from './catalog.js';
-import {initCommunity} from './community.js';
+import {MEMBERS} from './catalog.js';
+
 import {initCities} from './cities.js';
 import {initPhotos} from './photos.js';
 import {initStickers} from './stickers.js';
@@ -40,34 +40,14 @@ export function mountEncore(){
   ];
 
   let currentFilter = "all";
-  let currentMerchCat = "all";
+
   let currentRoute = "home";
   let currentMemberIndex = -1;
   let jokeIdx = 0;
   let chaosMode = false;
   let toastTimer = null;
 
-  // Merch state
-  const selectedSizes = {
-    "tee-chaos": "L",
-    "tote-rebel": "All Size",
-    "cap-trains": "Adjustable",
-  };
-  const bagKey = "spoor-zine-bag-v1";
-  let bag = [];
-  try {
-    for (const row of JSON.parse(localStorage.getItem(bagKey) || "[]")) {
-      const item = MERCH_ITEMS.find((m) => m.id === row?.id);
-      if (
-        item &&
-        item.sizes.includes(row.size) &&
-        Number.isSafeInteger(row.qty) &&
-        row.qty > 0 &&
-        row.qty <= 99
-      )
-        bag.push({ ...item, size: row.size, qty: row.qty });
-    }
-  } catch {}
+
 
   // Web Audio API State
   let audioCtx = null;
@@ -79,9 +59,7 @@ export function mountEncore(){
   let jamStep = 0;
   let oscAnimId = null;
 
-  function formatIDR(num) {
-    return "Rp " + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  }
+
 
   function copyText(text, successMsg) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -502,211 +480,7 @@ export function mountEncore(){
     });
   }
 
-  // 6. MERCH DROP RENDER & PRE-ORDER BAG
-  function renderMerch() {
-    const grid = document.getElementById("merchGrid");
-    if (!grid) return;
-    const list =
-      currentMerchCat === "all"
-        ? MERCH_ITEMS
-        : MERCH_ITEMS.filter((m) => m.category === currentMerchCat);
-    grid.innerHTML = list
-      .map((item) => {
-        const activeSize = selectedSizes[item.id] || item.sizes[0];
-        const sizeButtons = item.sizes
-          .map((sz) => {
-            const isSel = sz === activeSize;
-            return `<button type="button" data-merch-size="${item.id}" data-size-val="${sz}" class="rounded px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider transition-colors ${isSel ? "bg-butterscotch text-slateInk" : "border border-paperLight/25 text-paperLight/80 hover:border-butterscotch"}">${sz}</button>`;
-          })
-          .join("");
 
-        return `
-            <article class="flex flex-col justify-between rounded-sm border border-paperLight/20 bg-[#181D24] p-4 shadow-xl transition-transform hover:-translate-y-1">
-              <div>
-                <div class="relative aspect-square overflow-hidden rounded-[2px] bg-slateInk mb-4">
-                  <img src="${item.photo}" alt="${item.name}" class="h-full w-full object-cover transition-transform duration-500 hover:scale-105" />
-                  <span class="absolute top-2.5 left-2.5 rounded bg-slateInk/85 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-butterscotch backdrop-blur-sm">${item.tag}</span>
-                </div>
-                <div class="flex items-start justify-between gap-3">
-                  <h3 class="font-display text-xl font-bold text-paperLight leading-snug">${item.name}</h3>
-                  <span class="shrink-0 font-mono text-sm font-bold text-butterscotch">${formatIDR(item.price)}</span>
-                </div>
-                <p class="mt-2 text-xs leading-relaxed text-paperLight/70">${item.desc}</p>
-              </div>
-
-              <div class="mt-5 pt-4 border-t border-dashed border-paperLight/15 space-y-3.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-paperLight/60">Ukuran:</span>
-                  <div class="flex flex-wrap gap-1.5">${sizeButtons}</div>
-                </div>
-                <button type="button" data-add-merch="${item.id}" class="w-full rounded-full bg-signalRed py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-paperLight hover:bg-signalRedDark transition-colors">
-                  + Tambah ke Tas
-                </button>
-              </div>
-            </article>
-          `;
-      })
-      .join("");
-
-    grid.querySelectorAll("[data-merch-size]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedSizes[btn.getAttribute("data-merch-size")] =
-          btn.getAttribute("data-size-val");
-        renderMerch();
-      });
-    });
-
-    grid.querySelectorAll("[data-add-merch]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-add-merch");
-        const item = MERCH_ITEMS.find((x) => x.id === id);
-        if (!item) return;
-        const size = selectedSizes[id] || item.sizes[0];
-        const existing = bag.find((b) => b.id === id && b.size === size);
-        if (existing?.qty >= 99) return showToast("Maksimal 99 per ukuran.");
-        if (existing) existing.qty += 1;
-        else
-          bag.push({
-            id: item.id,
-            name: item.name,
-            price: item.price,
-            size,
-            qty: 1,
-            photo: item.photo,
-          });
-        updateBagUI();
-        showToast(`${item.name} (${size}) masuk ke Tas Pre-Order!`);
-      });
-    });
-  }
-
-  function updateBagUI() {
-    try {
-      localStorage.setItem(
-        bagKey,
-        JSON.stringify(bag.map(({ id, size, qty }) => ({ id, size, qty }))),
-      );
-    } catch {}
-    const totalQty = bag.reduce((sum, b) => sum + b.qty, 0);
-    const totalPrice = bag.reduce((sum, b) => sum + b.price * b.qty, 0);
-    document.getElementById("bagCountBadge").textContent = String(totalQty);
-    document.getElementById("merchBagCountInline").textContent =
-      String(totalQty);
-    document.getElementById("bagTotalPrice").textContent =
-      formatIDR(totalPrice);
-
-    const list = document.getElementById("bagItemsList");
-    if (!list) return;
-    if (bag.length === 0) {
-      list.innerHTML = `<div class="rounded border border-dashed border-paperLight/20 p-6 text-center text-sm text-paperLight/60">Tas masih kosong. Pilih merch di bagian Drop 01 untuk mulai simulasi pre-order.</div>`;
-      return;
-    }
-    list.innerHTML = bag
-      .map(
-        (b, idx) => `
-          <div class="flex items-center gap-3.5 rounded border border-paperLight/15 bg-slateDeep/70 p-3">
-            <img src="${b.photo}" alt="${b.name}" class="h-16 w-16 shrink-0 rounded object-cover" />
-            <div class="flex-1 min-w-0">
-              <p class="font-display text-sm font-bold text-paperLight truncate">${b.name}</p>
-              <p class="font-mono text-[10px] uppercase text-butterscotch">Size: ${b.size} · ${formatIDR(b.price)}</p>
-              <div class="mt-2 flex items-center gap-2">
-                <button type="button" data-bag-dec="${idx}" class="h-6 w-6 rounded border border-paperLight/25 font-mono text-xs hover:bg-paperLight/10">−</button>
-                <span class="font-mono text-xs font-semibold w-5 text-center">${b.qty}</span>
-                <button type="button" data-bag-inc="${idx}" class="h-6 w-6 rounded border border-paperLight/25 font-mono text-xs hover:bg-paperLight/10">+</button>
-                <button type="button" data-bag-rm="${idx}" class="ml-auto font-mono text-[10px] uppercase text-paperLight/50 hover:text-signalRed">Hapus</button>
-              </div>
-            </div>
-          </div>
-        `,
-      )
-      .join("");
-
-    list.querySelectorAll("[data-bag-dec]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const i = Number(btn.getAttribute("data-bag-dec"));
-        if (bag[i].qty > 1) bag[i].qty -= 1;
-        else bag.splice(i, 1);
-        updateBagUI();
-      });
-    });
-    list.querySelectorAll("[data-bag-inc]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const i = Number(btn.getAttribute("data-bag-inc"));
-        if (bag[i].qty >= 99) return showToast("Maksimal 99 per ukuran.");
-        bag[i].qty += 1;
-        updateBagUI();
-      });
-    });
-    list.querySelectorAll("[data-bag-rm]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        bag.splice(Number(btn.getAttribute("data-bag-rm")), 1);
-        updateBagUI();
-      });
-    });
-  }
-
-  function openBagDrawer() {
-    const overlay = document.getElementById("bagDrawerOverlay");
-    const backdrop = document.getElementById("bagBackdrop");
-    const panel = document.getElementById("bagPanel");
-    overlay.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-    requestAnimationFrame(() => {
-      backdrop.classList.remove("opacity-0");
-      backdrop.classList.add("opacity-100");
-      panel.classList.remove("translate-x-full");
-      panel.classList.add("translate-x-0");
-    });
-  }
-
-  function closeBagDrawer() {
-    const overlay = document.getElementById("bagDrawerOverlay");
-    const backdrop = document.getElementById("bagBackdrop");
-    const panel = document.getElementById("bagPanel");
-    backdrop.classList.remove("opacity-100");
-    backdrop.classList.add("opacity-0");
-    panel.classList.remove("translate-x-0");
-    panel.classList.add("translate-x-full");
-    document.body.style.overflow = "";
-    setTimeout(() => overlay.classList.add("hidden"), 280);
-  }
-
-  document
-    .getElementById("openBagBtn")
-    .addEventListener("click", openBagDrawer);
-  document
-    .getElementById("merchViewBagBtn")
-    .addEventListener("click", openBagDrawer);
-  document
-    .getElementById("closeBagBtn")
-    .addEventListener("click", closeBagDrawer);
-  document
-    .getElementById("bagBackdrop")
-    .addEventListener("click", closeBagDrawer);
-  document.getElementById("clearBagBtn").addEventListener("click", () => {
-    bag = [];
-    updateBagUI();
-    showToast("Tas Pre-Order dikosongkan.");
-  });
-  document.getElementById("copyOrderBtn").addEventListener("click", () => {
-    if (bag.length === 0) {
-      showToast("Tambahkan minimal 1 item merch dulu.");
-      return;
-    }
-    const total = bag.reduce((s, b) => s + b.price * b.qty, 0);
-    const lines = [
-      "Halo SPOOR (@spoor.wav), saya mau pre-order Merch Drop 01:",
-      "",
-      ...bag.map(
-        (b) =>
-          `• ${b.name} (${b.size}) × ${b.qty} — ${formatIDR(b.price * b.qty)}`,
-      ),
-      "",
-      `Estimasi Total: ${formatIDR(total)}`,
-      "Mohon info ketersediaan & pembayaran ya!",
-    ].join("\n");
-    copyText(lines, "Draft pesanan pre-order berhasil disalin!");
-  });
 
   // 9. MEMBER DRAWER
   function openMemberDrawer(memberId) {
@@ -854,9 +628,7 @@ export function mountEncore(){
     const drawerOpen = !document
       .getElementById("memberDrawerOverlay")
       .classList.contains("hidden");
-    const bagOpen = !document
-      .getElementById("bagDrawerOverlay")
-      .classList.contains("hidden");
+
     const lightboxOpen = !document
       .getElementById("lightboxOverlay")
       .classList.contains("hidden");
@@ -866,7 +638,7 @@ export function mountEncore(){
 
     if (e.key === "Escape") {
       if (drawerOpen) closeMemberDrawer();
-      if (bagOpen) closeBagDrawer();
+
       if (lightboxOpen) closeLightbox();
       if (pressOpen) closePressModal();
       return;
@@ -891,7 +663,7 @@ export function mountEncore(){
       return;
     }
     if (isTyping || e.target?.isContentEditable || e.isComposing || e.defaultPrevented ||
-        e.ctrlKey || e.metaKey || e.altKey || drawerOpen || bagOpen || lightboxOpen || pressOpen) return;
+        e.ctrlKey || e.metaKey || e.altKey || drawerOpen || lightboxOpen || pressOpen) return;
     if (e.key.toLowerCase() === "c") {
       if (!e.repeat) toggleChaos();
     }
@@ -1581,6 +1353,9 @@ export function mountEncore(){
       rgCombo += 1;
       rgScore +=
         (isPerfect ? 100 : 60) * Math.min(4, 1 + Math.floor(rgCombo / 12));
+      if (!isAuto && !rgAutoPlay) {
+        try {sessionStorage.setItem('spoor.manualScore',String(rgScore));} catch {}
+      }
       spawnHitParticles(laneIdx, lane.color);
       recoverStemDrop(lane.stem);
       if (judgeEl) {
@@ -2116,33 +1891,7 @@ export function mountEncore(){
     });
   }
 
-  // Merch category filter buttons
-  document.querySelectorAll(".merch-cat-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentMerchCat = btn.getAttribute("data-merch-cat");
-      document.querySelectorAll(".merch-cat-btn").forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("bg-signalRed", active);
-        b.classList.toggle("font-semibold", active);
-        b.classList.toggle("bg-[#15191F]/85", !active);
-        b.classList.toggle("border", !active);
-        b.classList.toggle("border-paperLight/25", !active);
-      });
-      renderMerch();
-    });
-  });
 
-  // Size chart toggle
-  const toggleSizeBtn = document.getElementById("toggleSizeChartBtn");
-  const sizeChartBox = document.getElementById("sizeChartBox");
-  if (toggleSizeBtn && sizeChartBox) {
-    toggleSizeBtn.addEventListener("click", () => {
-      const isHidden = sizeChartBox.classList.toggle("hidden");
-      toggleSizeBtn.textContent = isHidden
-        ? "Panduan Ukuran"
-        : "Tutup Panduan Ukuran";
-    });
-  }
 
   // Sync initial hash if any
   const initHash = window.location.hash;
@@ -2178,7 +1927,7 @@ export function mountEncore(){
         .querySelectorAll(".polaroid-card")
         .forEach((el) => bindTilt(el, 8));
       document
-        .querySelectorAll("#merchGrid > div, #homeTeaserGrid > div")
+        .querySelectorAll("#homeTeaserGrid > div")
         .forEach((el) => bindTilt(el, 6));
     }
     window.addEventListener("load", attachAll3DTilts);
@@ -2186,11 +1935,10 @@ export function mountEncore(){
 
 })();
 
- initCommunity(showToast);initStickers(showToast);initCities();
+ initStickers(showToast);initCities();
   renderPedalboard();
   renderMembers();
-  renderMerch();
-  updateBagUI();
+
   drawStaticOsc();
   drawRgFrame(performance.now());
 

@@ -35,10 +35,9 @@ return (<>
           className="hidden lg:flex items-center gap-5 font-mono text-[11px] uppercase tracking-[0.13em] text-paperLight/80"
         >
           <a
-            href="#/"
-            data-route="home"
-            className="nav-route-link text-butterscotch font-semibold hover:text-butterscotch transition-colors"
-            >Home</a
+            href="/club"
+            className="text-butterscotch font-semibold hover:text-butterscotch transition-colors"
+            >Club ↗</a
           >
           <a
             href="#rilisan"
@@ -80,18 +79,7 @@ return (<>
 
         <div className="flex items-center gap-2">
 
-          <button
-            id="openBagBtn"
-            type="button"
-            className="inline-flex items-center gap-1.5 rounded-full border border-paperLight/25 bg-slateDeep/90 px-3 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-paperLight hover:border-butterscotch transition-colors"
-          >
-            <span>Tas</span>
-            <span
-              id="bagCountBadge"
-              className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-butterscotch px-1 font-bold text-slateInk text-[10px]"
-              >0</span
-            >
-          </button>
+
 
 
           <button id="chaosModeBtn" type="button" aria-pressed="false" aria-label="Chaos Mode"
@@ -176,7 +164,7 @@ return (<>
             href="#/merch"
             data-route="merch"
             className="mobile-nav-link py-1 text-butterscotch hover:underline"
-            >→ Halaman Merch Store (Drop 01)</a
+            >→ Merch · Coming Soon</a
           >
           <a
             href="#/galeri"
@@ -185,10 +173,9 @@ return (<>
             >→ Halaman Galeri &amp; Arsip Visual</a
           >
           <a
-            href="#komunitas"
-            data-home-anchor="komunitas"
+            href="/club"
             className="mobile-nav-link py-1 hover:text-butterscotch"
-            >04 / Become a Spoorter &amp; Komentar</a
+            >04 / Spoorter Club ↗</a
           >
           <a
             href="#booking"

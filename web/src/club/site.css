@@ -1,0 +1,168 @@
+.club-shell {
+  --ink: #111216;
+  --paper: #f5f0e7;
+  --gold: #ffbf46;
+  --red: #cf3027;
+  --mono: "IBM Plex Mono", monospace;
+  color-scheme: dark;
+  max-width: 1140px;
+  margin: auto;
+  padding: 0 clamp(16px, 5vw, 64px) 90px;
+  color: var(--paper);
+  font:
+    16px/1.6 "Space Grotesk",
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.club-shell > nav,
+.club-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.club-shell > nav {
+  padding-block: 10px;
+  border-bottom: 1px solid #ffffff35;
+  margin-bottom: 48px;
+  font: 600 13px var(--mono);
+}
+.club-shell > nav a:first-child {
+  margin-right: auto;
+}
+.club-shell a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.club-shell h1,
+.club-shell h2,
+.club-shell h3 {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin: 12px 0 22px;
+}
+.club-shell h1 {
+  font-size: clamp(42px, 8vw, 96px);
+  margin-bottom: 38px;
+}
+.club-shell h1 span {
+  color: #e14234;
+}
+.club-shell h2 {
+  font-size: clamp(28px, 4vw, 42px);
+}
+.club-shell h3 {
+  font-size: 24px;
+}
+.club-shell p {
+  margin-block: 12px;
+}
+.club-kicker,
+.club-shell small {
+  font: 600 12px/1.55 var(--mono);
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+.club-kicker {
+  text-transform: uppercase;
+}
+.club-shell section,
+#wall {
+  margin-block: 32px;
+}
+.club-card {
+  background: #1b1f26;
+  border: 1px solid #ffffff29;
+  border-radius: 5px;
+  padding: clamp(15px, 2.7vw, 30px);
+  margin: 14px 0;
+  max-width: 100%;
+  min-width: 0;
+}
+.club-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.club-shell :is(form, fieldset, section, .club-grid > *) {
+  min-width: 0;
+}
+.club-shell
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+    select,
+    textarea
+  ) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: #101318;
+  color: white;
+  border: 1px solid #ffffff56;
+  padding: 10px;
+  border-radius: 3px;
+  margin: 5px 0 12px;
+  font-size: 16px;
+}
+.club-shell label {
+  display: block;
+  margin-block: 10px;
+  font-size: 15px;
+}
+.club-shell input[type="checkbox"] {
+  margin-right: 6px;
+  accent-color: #f7b649;
+}
+.club-shell button,
+.club-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  font:
+    600 14px "Space Grotesk",
+    sans-serif;
+  border: 1px solid #ffffff4a;
+  border-radius: 3px;
+  margin: 5px 5px 5px 0;
+  cursor: pointer;
+}
+.club-shell
+  :is(button:hover, button[aria-pressed="true"], button[type="submit"]),
+.club-btn {
+  background: #ffbf46;
+  color: #111216;
+}
+.club-shell button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+.club-shell .club-error {
+  color: #ff9b93;
+}
+.club-body {
+  white-space: pre-wrap;
+}
+.club-shell table {
+  display: block;
+  overflow-x: auto;
+}
+.club-shell :is(td, th) {
+  padding: 8px;
+  font-size: 14px;
+  text-align: left;
+  vertical-align: top;
+}
+.club-shell th {
+  color: var(--gold);
+}
+.club-shell :focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}

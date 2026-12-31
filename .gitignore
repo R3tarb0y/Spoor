@@ -6,6 +6,7 @@ dogfood-output/
 web/node_modules/
 web/dist/
 web/.public/
+web/.preview-public/
 web/.vite/
 *.sqlite3*
 *.pem

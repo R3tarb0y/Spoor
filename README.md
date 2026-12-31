@@ -30,7 +30,8 @@ Buka **http://127.0.0.1:8794/**. Aktifkan **Chaos** lewat tombol di header atau 
 ## Sebelum rilis
 
 - Spotify perlu koneksi internet dan mungkin hanya menyediakan pratinjau. File audio panggung diproses di browser.
-- Tanpa konfigurasi SMTP, formulir booking menyediakan teks untuk DM. Wall dan Spoorter Pass hanya tersimpan lokal. Tas merchandise menghasilkan draf pesanan, bukan transaksi pembayaran.
+- [Spoorter Club, Signal dan Control Room](docs/club-launch.md) memakai PostgreSQL dan worker. Tanpa konfigurasi database dan email, keanggotaan tidak aktif dan booking menyediakan alternatif DM. Panel admin tidak memiliki akun bawaan.
+- Merch masih **Coming Soon**, tanpa pemesanan atau pembayaran. Lihat [rancangan pembayaran](docs/merch-payments.md).
 - Gunakan server Python untuk aplikasi lengkap. GitHub Pages sendiri tidak menjalankan API booking. Jangan memasukkan kredensial dalam Git atau variabel `VITE_*`.
 
 Lihat **[panduan operasi dan pengujian](RUNBOOK.md)** untuk Docker Compose, HTTPS, konfigurasi email, dan pemeriksaan sebelum rilis.

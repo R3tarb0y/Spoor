@@ -20,7 +20,7 @@ def audit(browser, url):
             if route in results:
                 continue
             sections = root.locator('section[id], #studio, #membersGrid, #stickerBoard, #vinylStage, #rgCanvas').evaluate_all('els=>els.map(e=>e.id)')
-            images = root.locator('img').evaluate_all("""async els => {
+            images = root.locator('img:not([alt*="Preview Merch"])').evaluate_all("""async els => {
                 return Promise.all(els.map(async img => {
                     img.loading = 'eager';
                     const src = img.currentSrc || img.src;
@@ -31,7 +31,7 @@ def audit(browser, url):
                 }))
             }""")
             assets = Counter(filter(None, images))
-            if not assets or 'BROKEN' in assets:
+            if (not assets and route != 'merch') or 'BROKEN' in assets:
                 errors.append(route + ': missing or broken images')
             results[route] = set(sections), assets
             print(route, sorted(sections), assets.total(), 'images')
@@ -55,11 +55,11 @@ def main():
         for route, (sections, images) in original.items():
             actual, media = react.get(route, (set(), Counter()))
             missing = sections - actual
-            if missing or images - media:
+            if missing or (route != 'merch' and images - media):
                 errors.append(f'{route}: missing {sorted(missing)}, {(images-media).total()} images')
         if errors:
             raise SystemExit('\n'.join(errors))
-        print('PASS: all original sections and image bytes matched by route')
+        print('PASS: sections and non-merch images match (unreleased merch excluded)')
 
 
 if __name__ == '__main__':

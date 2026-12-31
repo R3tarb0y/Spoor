@@ -11,6 +11,11 @@ services:
     pids_limit: 96
     mem_limit: 512m
     environment:
+      - DATABASE_URL
+      - SECRET_KEY
+      - STAFF_JSON
+      - FOUNDING_MAX_ID
+      - TEST_RECIPIENT
       - SITE_ORIGIN
       - MAIL_FROM
       - BOOKING_TO
@@ -23,5 +28,27 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+  signal-worker:
+    profiles: [club]
+    build: .
+    command: ["python", "-m", "server.worker"]
+    restart: unless-stopped
+    depends_on:
+      site:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777"]
+    mem_limit: 256m
+    pids_limit: 48
+    environment:
+      - DATABASE_URL
+      - SECRET_KEY
+      - SITE_ORIGIN
+      - MAIL_FROM
+      - SMTP_HOST
+      - SMTP_USER
+      - SMTP_PASSWORD
 volumes:
   limits:

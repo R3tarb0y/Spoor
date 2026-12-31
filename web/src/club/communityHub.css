@@ -1,0 +1,36 @@
+.fan-hub {
+  overflow-wrap: anywhere;
+  color: #f2efe9;
+}
+.fan-hub form,
+.fan-hub label {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 1rem;
+  min-width: 0;
+}
+.fan-hub input,
+.fan-hub textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.fan-hub button {
+  margin: 0.25rem 0.4rem 0.25rem 0;
+  white-space: normal;
+  max-width: 100%;
+}
+.fan-hub blockquote {
+  border-left: 2px solid #cf3027;
+  padding-left: 1rem;
+  margin: 1rem 0;
+  white-space: pre-wrap;
+}
+.fan-hub a,
+.fan-hub [role="status"] {
+  color: #ffbf46;
+}
+.fan-hub meter {
+  display: block;
+  width: 100%;
+}

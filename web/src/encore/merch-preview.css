@@ -1,0 +1,15 @@
+#merch {max-width:1152px;padding:clamp(18px,4vw,40px) 5vw 8vh;margin:auto}
+.drop-index,.drop-tag,.drop-follow,.drop-teaser>span {font:600 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.drop-index {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px;color:#ffc360}
+.drop-index a {display:inline-block;padding:13px 0;color:#fff6e9}
+.drop-sheet,.drop-teaser {background:linear-gradient(108deg,#101217fa,#141519be),url('/assets/media/2d9e889226f38d.jpg') center/cover;border:1px solid #ffffff38;border-radius:5px}
+.drop-sheet {min-height:58svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(22px,6vw,80px)}
+.drop-tag {padding:7px 12px;background:#ffbf46;color:#14151a;transform:rotate(-3deg)}
+.drop-sheet h1,.drop-teaser strong{font:700 clamp(44px,9vw,115px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.06em;margin:28px 0 16px;text-wrap:balance}
+.drop-sheet h1 span,.drop-teaser strong span {color:#f1483d}
+.drop-sheet p {color:#f6eee3;max-width:43ch;line-height:1.65}
+.drop-follow {display:inline-flex;align-items:center;min-height:48px;background:#bf2b24;color:white;padding:12px 18px;margin-top:24px;border-radius:3px}
+.drop-follow:hover {background:#9f201b}
+.drop-teaser{padding:26px;display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:14px}
+.drop-teaser strong{font-size:clamp(35px,4vw,52px);margin:0}
+.drop-teaser>span{color:#ffc360}.drop-teaser:hover{border-color:#ffc360}

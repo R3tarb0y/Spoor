@@ -1,0 +1,33 @@
+.membership fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.membership form {
+  display: grid;
+  gap: 0.8rem;
+  margin-block: 1rem;
+}
+.membership input[type="checkbox"] {
+  width: auto;
+  accent-color: #ffbf46;
+}
+.membership figure {
+  margin: 0;
+  background: #111418;
+  padding: 1rem;
+  border: 1px solid #ffbf46;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-family: "IBM Plex Mono", monospace;
+}
+.membership img {
+  display: block;
+  margin: 1rem auto;
+  width: min(100%, 15rem);
+  background: white;
+}
+.membership a {color: #ffbf46;}
+.membership button[aria-pressed="true"] {color: #111216; background: #ffbf46;}
+.membership label {font-size: 16px;}

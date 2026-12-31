@@ -1,0 +1,25 @@
+.staff-login,
+.staff-login label,
+.staff-panel {
+  display: grid;
+  gap: 1rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.staff-login {
+  max-width: 28rem;
+  margin: 2rem auto;
+}
+.staff-panel strong {
+  display: block;
+  color: #ffbf46;
+  font-size: 2rem;
+}
+.staff-panel article {
+  border-block-start: 1px solid #ffffff30;
+  padding-block: 1rem;
+}
+.staff-panel summary {
+  cursor: pointer;
+  color: #ffbf46;
+}

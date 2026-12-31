@@ -68,7 +68,7 @@ return (<>
                   data-route="merch"
                   className="inline-flex items-center gap-2 rounded-full bg-butterscotch px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-slateInk hover:bg-butterscotch/90 transition-colors shadow-lg"
                 >
-                  <span>Merch ↗</span>
+                  <span>Merch · Soon</span>
                 </a>
                 <a
                   href="https://instagram.com/spoor.wav"
